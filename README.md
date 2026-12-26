@@ -4,16 +4,22 @@
 
 Configured for **Cloudflare Workers Static Assets** via `wrangler.jsonc` (serving `./public` directly from Cloudflare's edge with no Worker script required).
 
+## Route Curation Guardrails
+
+- **100% Paved Asphalt** — zero dirt tracks, unpaved lanes, or gravel spurs.
+- **No Dead-Ends** — every route connects paved highways end-to-end or closes a full paved loop.
+- **Honest Surface & Grade Notes** — verified elevation, fuel gaps, and tight-turn cautions for street cars and motorcycles.
+
 ## What's Inside
 
 - **Interactive Topographic Atlas** — Projected SVG map of Greater East Tennessee with toggleable **Terrain Relief** contours, optional **Famous Benchmarks** comparison overlays, and clickable route markers.
 - **12 Verified Unbranded Corridors**:
   - **Federal / U.S. (3):** `US-19W` (Spivey Mountain), `US-64` (Ocoee River Gorge), `US-25W` (Old Jellico Mountain)
-  - **Tennessee State (6):** `TN-32` (Cosby to Davenport Gap), `TN-66 / TN-31` (Clinch Mountain Double-Crossing), `TN-143` (Roan Mountain to Carvers Gap), `TN-68` (Coker Creek), `TN-133` (Backbone Rock), `TN-339` (Jones Cove Road)
+  - **Tennessee State (6):** `TN-30` (Walden's Ridge & Dry Fork Gulf), `TN-66 / TN-31` (Clinch Mountain Double-Crossing), `TN-143` (Roan Mountain to Carvers Gap), `TN-68` (Coker Creek), `TN-133` (Backbone Rock), `TN-339` (Jones Cove Road)
   - **Local / County (3):** `Mullins Cove & Suck Creek Gorge`, `Old W Road` (Signal Mountain switchbacks), `Happy Valley Road` (Blount County)
 - **Google Maps Terrain Mode Integration** — Every route card, telemetry inspector, and regional scouting sector launches Google Maps locked into topographic relief using `/data=!5m1!1e4`, paired with official multi-stop Directions URLs (`api=1`).
 - **Elevation & Curvature Charts** — High-DPI `<canvas>` profile plots color-coded for tight technical vs. sweeping segments.
-- **Terrain Mode Scouting Clinic & 4 Curated Day Loops** — Learn to read escarpments, water gaps, perpendicular ridge crossings, and forest dead-ends, or load a ready-made loop into the `localStorage`-backed **Trip Loop Builder** with clipboard copy and print-friendly roadbook styling.
+- **Terrain Mode Scouting Clinic & 4 Curated Day Loops** — Learn to read escarpments, water gaps, perpendicular ridge crossings, and bypassed pre-interstate highways, or load a ready-made loop into the `localStorage`-backed **Trip Loop Builder** with clipboard copy and print-friendly roadbook styling.
 
 ## Repository Structure
 

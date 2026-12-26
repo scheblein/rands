@@ -23,7 +23,7 @@
   const COS_LAT = Math.cos((35.8 * Math.PI) / 180);
 
   const state = {
-    selectedRoadId: DATA.roads[3].id, // TN-32 Cosby default hero discovery
+    selectedRoadId: DATA.roads[3].id, // TN-30 Walden's Ridge & Dry Fork Gulf default discovery
     showTerrain: true,
     showBenchmarks: false,
     atlasClass: "all",
@@ -547,6 +547,7 @@
       </div>
       <h3 class="inspector-name">${escapeHtml(road.name)}</h3>
       <p class="inspector-endpoints">${escapeHtml(road.endpoints)}</p>
+      <div class="surface-pill">✓ ${escapeHtml(road.surface || "100% Paved")} · ${escapeHtml(road.routeType || "Continuous Through-Road")}</div>
 
       <div class="stats-strip">
         <div class="stat-cell"><span>Distance / Time</span><strong>${road.distanceMiles} mi · ${road.driveMinutes}m</strong></div>
@@ -775,6 +776,7 @@
             </div>
             <h3 class="route-card-title">${escapeHtml(r.name)}</h3>
             <p class="route-card-region">${escapeHtml(r.regionLabel)} · ${escapeHtml(r.counties)}</p>
+            <div class="surface-pill">✓ ${escapeHtml(r.surface || "100% Paved")} · ${escapeHtml(r.routeType === "Full Paved Loop" ? "Full Loop" : "Through-Road")}</div>
             <p class="route-card-tagline">${escapeHtml(r.tagline)}</p>
             <div class="route-card-metrics">
               <span>${r.distanceMiles} mi</span>
@@ -836,11 +838,13 @@
     }
     return `<svg viewBox="0 0 260 110" aria-hidden="true">
       <rect width="260" height="110" fill="#E0E4D6"/>
-      <ellipse cx="185" cy="54" rx="68" ry="44" fill="#B3C09E" opacity="0.7"/>
-      <ellipse cx="195" cy="52" rx="44" ry="28" fill="#9BAA86" opacity="0.7"/>
-      <path d="M14 78 Q58 76 82 62 Q104 48 118 64 Q134 80 158 56 Q174 42 192 50" fill="none" stroke="#204538" stroke-width="3" stroke-linecap="round"/>
-      <path d="M192 50 L240 42" fill="none" stroke="#5A5346" stroke-width="2" stroke-dasharray="4 4"/>
-      <circle cx="192" cy="50" r="5" fill="#C1621F" stroke="#FCFBF8" stroke-width="1.5"/>
+      <ellipse cx="130" cy="54" rx="74" ry="38" fill="#B3C09E" opacity="0.65"/>
+      <ellipse cx="130" cy="54" rx="46" ry="22" fill="#9BAA86" opacity="0.62"/>
+      <line x1="16" y1="60" x2="244" y2="54" stroke="#7A807A" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="16" y1="60" x2="244" y2="54" stroke="#FCFBF8" stroke-width="1" stroke-dasharray="6 5"/>
+      <path d="M22 59 C46 58 58 24 88 28 C118 32 114 82 146 84 C178 86 184 30 212 32 C226 33 230 51 238 54" fill="none" stroke="#204538" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="22" cy="59" r="4.5" fill="#C1621F" stroke="#FCFBF8" stroke-width="1.4"/>
+      <circle cx="238" cy="54" r="4.5" fill="#C1621F" stroke="#FCFBF8" stroke-width="1.4"/>
     </svg>`;
   }
 
