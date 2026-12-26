@@ -1,32 +1,33 @@
 # Ridge & Switchback (`rands`)
 
-**Greater East Tennessee's Unbranded Curvy Roads** — a static regional travel-planning and marketing website built for drivers and motorcyclists who want to go beyond Tail of the Dragon, Devil's Triangle, and The Snake.
+**East Tennessee & Surrounding Southern Appalachians** — a static regional travel-planning and marketing website built for drivers and motorcyclists who want to go beyond Tail of the Dragon, Devil's Triangle, Cherohala Skyway, and Back of the Dragon.
 
 Configured for **Cloudflare Workers Static Assets** via `wrangler.jsonc` (serving `./public` directly from Cloudflare's edge with no Worker script required).
 
 ## Route Curation Guardrails
 
-- **100% Paved Asphalt** — zero dirt tracks, unpaved lanes, or gravel spurs.
-- **No Dead-Ends** — every route connects paved highways end-to-end or closes a full paved loop.
-- **Honest Surface & Grade Notes** — verified elevation, fuel gaps, and tight-turn cautions for street cars and motorcycles.
+- **100% Paved Asphalt** — zero dirt tracks, unpaved lanes, or gravel spurs (unpaved Forest Service spurs like Wayah Bald FR-69 and Whitetop FR-89 are excluded).
+- **No Dead-Ends** — every route connects paved highways end-to-end or closes a full paved loop (dead-end summit spurs like Kuwohi/Clingmans Dome, Mt Mitchell, and Brasstown Bald are excluded).
+- **Live-Verified Google Maps Terrain Links** — all 18 route links were validated live in Terrain Mode (`?basemap=terrain` + `/data=!4m2!4m1!3e0!5m1!1e4`). Notably, `TN-66 / TN-31` includes a `TN-66 & Cedar Valley Rd, Rogersville, TN` waypoint so Google Maps routes strictly up `TN-66 N` over Clinch Mountain and back via `TN-31 S` (44.0 mi / 1 hr 14 min) instead of shortcutting on `US-11W`.
 
 ## What's Inside
 
-- **Interactive Topographic Atlas** — Projected SVG map of Greater East Tennessee with toggleable **Terrain Relief** contours, optional **Famous Benchmarks** comparison overlays, and clickable route markers.
-- **12 Verified Unbranded Corridors**:
-  - **Federal / U.S. (3):** `US-19W` (Spivey Mountain), `US-64` (Ocoee River Gorge), `US-25W` (Old Jellico Mountain)
-  - **Tennessee State (6):** `TN-30` (Walden's Ridge & Dry Fork Gulf), `TN-66 / TN-31` (Clinch Mountain Double-Crossing), `TN-143` (Roan Mountain to Carvers Gap), `TN-68` (Coker Creek), `TN-133` (Backbone Rock), `TN-339` (Jones Cove Road)
-  - **Local / County (3):** `Mullins Cove & Suck Creek Gorge`, `Old W Road` (Signal Mountain switchbacks), `Happy Valley Road` (Blount County)
-- **Google Maps Terrain Mode Integration** — Every route's Terrain link highlights the driving corridor and overrides sticky Satellite defaults using `?basemap=terrain` + `/data=!4m2!4m1!3e0!5m1!1e4`. Regional scouting sectors use official Maps URLs `api=1` (`basemap=terrain`), and turn-by-turn/multi-stop links use `api=1` Directions URLs.
+- **Interactive 5-State Topographic Atlas (`TN · NC · VA · KY · GA`)** — Projected SVG map with toggleable **Terrain Relief** contours, 9 **Famous Benchmarks** comparison overlays (`Tail of the Dragon`, `Devil's Triangle`, `The Snake`, `Cherohala Skyway`, `Back of the Dragon`, `The Rattler`, `The Diamondback`, `Moonshiner 28`, `Six Gap / Suches Loop`), and 8 **High-Elevation Paved Gaps** (`▲` markers).
+- **18 Verified Unbranded Corridors**:
+  - **Federal / U.S. (5):** `US-19W` (Spivey Mountain, TN/NC), `US-64` (Ocoee River Gorge, TN), `US-25W` (Old Jellico Mountain, TN), `US-58` (Mount Rogers High-Country Byway, VA), `US-276` (Pisgah Forest & Wagon Road Gap, NC)
+  - **State Route (9):** `TN-30` (Walden's Ridge & Dry Fork Gulf), `TN-66 / TN-31` (Clinch Mountain Double-Crossing), `TN-143` (Roan Mountain to Carvers Gap, TN/NC), `TN-68` (Coker Creek), `TN-133` (Backbone Rock, TN/VA), `TN-339` (Jones Cove Road), `NC-215` (Beech Gap, NC), `KY-160 / VA-160` (Black Mountain Crest Crossing, KY/VA), `GA-348` (Richard B. Russell Hwy & Hogpen Gap, GA)
+  - **Local / County (4):** `Mullins Cove & Suck Creek Gorge` (TN), `Old W Road` (Signal Mountain, TN), `Happy Valley Road` (Blount County, TN), `SR-1310 Wayah Road` (Nantahala Lake, NC)
+- **8 High-Elevation Paved Through-Gaps** — `Richland Balsam` (6,053 ft), `Carvers Gap` (5,512 ft), `Unicoi Crest / Santeetlah` (5,390 ft), `Beech Gap` (5,340 ft), `Newfound Gap` (5,046 ft), `Wagon Road Gap` (4,535 ft), `Soco Gap` (4,337 ft), and `Hogpen Gap` (3,461 ft).
+- **Google Maps Terrain Mode Integration** — Every route button highlights the driving corridor and overrides sticky Satellite defaults using `?basemap=terrain` + `/data=!4m2!4m1!3e0!5m1!1e4`. Regional scouting sectors use official Maps URLs `api=1` (`basemap=terrain`), and turn-by-turn/multi-stop links use `api=1` Directions URLs.
 - **Elevation & Curvature Charts** — High-DPI `<canvas>` profile plots color-coded for tight technical vs. sweeping segments.
-- **Terrain Mode Scouting Clinic & 4 Curated Day Loops** — Learn to read escarpments, water gaps, perpendicular ridge crossings, and bypassed pre-interstate highways, or load a ready-made loop into the `localStorage`-backed **Trip Loop Builder** with clipboard copy and print-friendly roadbook styling.
+- **Terrain Mode Scouting Clinic & 6 Curated Day Loops** — Nine regional scouting sectors across 5 states plus ready-made day loops loaded into the `localStorage`-backed **Trip Loop Builder** with clipboard copy and print-friendly roadbook styling.
 
 ## Repository Structure
 
 - `wrangler.jsonc` — Cloudflare Workers Static Assets config (`assets.directory: "./public"`)
-- `public/index.html` — Semantic page layout and inline SVG favicon
+- `public/index.html` — Semantic page layout, High-Elevation Gaps section, and inline SVG favicon
 - `public/styles.css` — Responsive design system and `@media print` roadbook styles
-- `public/data.js` — Route metadata, coordinates, elevation/curvature arrays, loops, and scouting sectors
+- `public/data.js` — 5-state route metadata, 9 benchmarks, 8 high-elevation gaps, 6 loops, and 9 scouting sectors
 - `public/app.js` — Interactive SVG atlas, canvas telemetry charts, filtering/sorting, and Trip Builder logic
 - `public/assets/hero-ridge.png` — Editorial Appalachian ridge road hero artwork
 

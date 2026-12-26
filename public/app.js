@@ -17,15 +17,16 @@
 
   const SVG_NS = "http://www.w3.org/2000/svg";
   const VIEW_W = 880;
-  const VIEW_H = 520;
+  const VIEW_H = 540;
   const PAD_X = 36;
   const PAD_Y = 28;
-  const COS_LAT = Math.cos((35.8 * Math.PI) / 180);
+  const COS_LAT = Math.cos((35.9 * Math.PI) / 180);
 
   const state = {
     selectedRoadId: DATA.roads[3].id, // TN-30 Walden's Ridge & Dry Fork Gulf default discovery
     showTerrain: true,
     showBenchmarks: false,
+    showGaps: false,
     atlasClass: "all",
     activeMatcher: "dragon",
     search: "",
@@ -92,6 +93,14 @@
     return `https://www.google.com/maps/@?api=1&map_action=map&center=${lat.toFixed(4)}%2C${lng.toFixed(4)}&zoom=${zoom}&basemap=terrain`;
   }
 
+  function buildStopsTerrainUrl(stops) {
+    const clean = (stops || []).map((s) => String(s).trim()).filter(Boolean);
+    const path = clean
+      .map((s) => encodeURIComponent(s).replace(/%20/g, "+"))
+      .join("/");
+    return `https://www.google.com/maps/dir/${path}/data=!4m2!4m1!3e0!5m1!1e4?basemap=terrain`;
+  }
+
   function buildRouteTerrainUrl(road) {
     const stops = [road.originQuery];
     if (road.waypointsQuery) {
@@ -102,10 +111,7 @@
         .forEach((w) => stops.push(w));
     }
     stops.push(road.destinationQuery);
-    const path = stops
-      .map((s) => encodeURIComponent(s).replace(/%20/g, "+"))
-      .join("/");
-    return `https://www.google.com/maps/dir/${path}/data=!4m2!4m1!3e0!5m1!1e4?basemap=terrain`;
+    return buildStopsTerrainUrl(stops);
   }
 
   function buildDirectionsUrl(road) {
@@ -259,7 +265,7 @@
 
     // Subtle lat/lng graticule
     const gridG = el("g", { stroke: "rgba(26,39,34,0.08)", "stroke-width": "0.8", "stroke-dasharray": "3 5" });
-    [35.0, 35.5, 36.0, 36.5].forEach((lat) => {
+    [35.0, 35.5, 36.0, 36.5, 37.0].forEach((lat) => {
       const [x1, y1] = project(lat, DATA.bounds.minLng);
       const [x2, y2] = project(lat, DATA.bounds.maxLng);
       gridG.appendChild(el("line", { x1, y1, x2, y2 }));
@@ -277,16 +283,22 @@
     });
     svg.appendChild(gridG);
 
-    // Approximate Greater East TN border corridor (VA/KY north, NC/GA south-east)
+    // 5-State Southern Appalachian border lines (TN, KY, VA, NC, GA)
     const stateLines = [
-      // TN/VA-KY northern border line (~36.59 lat)
-      [[36.59, -85.65], [36.595, -84.2], [36.595, -83.1], [36.60, -81.65]],
-      // TN/NC crest border sweeping down the Appalachians
+      // TN / KY-VA northern border line (~36.59–36.60 lat)
+      [[36.59, -85.72], [36.595, -84.2], [36.595, -83.1], [36.60, -81.65]],
+      // KY / VA ridge border running northeast from Cumberland Gap
+      [[36.60, -83.67], [36.74, -83.22], [36.93, -82.86], [37.07, -82.58], [37.20, -82.34]],
+      // VA / NC northern NC line east of TN tri-point
+      [[36.60, -81.65], [36.59, -81.22]],
+      // TN / NC crest border sweeping down the Appalachians
       [[36.60, -81.65], [36.36, -81.82], [36.12, -82.08], [36.02, -82.38], [35.93, -82.85], [35.76, -83.10], [35.58, -83.52], [35.46, -83.94], [35.22, -84.05], [35.00, -84.32]],
-      // TN/GA southern border line (~34.99 lat)
-      [[34.99, -85.65], [34.99, -84.32]]
+      // TN / GA southern border line (~34.99 lat)
+      [[34.99, -85.72], [34.99, -84.32]],
+      // NC / GA border east of tri-point (~34.99–35.00 lat)
+      [[35.00, -84.32], [34.99, -83.11]]
     ];
-    const borderG = el("g", { fill: "none", stroke: "#8C8472", "stroke-width": "1.6", "stroke-dasharray": "7 5", opacity: "0.75" });
+    const borderG = el("g", { fill: "none", stroke: "#8C8472", "stroke-width": "1.6", "stroke-dasharray": "7 5", opacity: "0.78" });
     stateLines.forEach((line) => borderG.appendChild(el("path", { d: pointsToPath(line) })));
     svg.appendChild(borderG);
 
@@ -294,12 +306,13 @@
     if (state.showTerrain) {
       const terrainG = el("g", { id: "terrain-relief-layer" });
 
-      // 1) Cumberland Plateau / Walden's Ridge escarpment (west)
+      // 1) Cumberland Plateau / Walden's Ridge & Black Mountain (west & northwest)
       const cumberlandOuter = [
-        [36.62, -85.30], [36.58, -84.15], [36.35, -84.25], [36.05, -84.50],
-        [35.65, -84.88], [35.20, -85.20], [34.96, -85.46], [34.96, -85.64], [36.62, -85.64]
+        [37.20, -83.55], [36.95, -83.15], [36.62, -83.60], [36.58, -84.15],
+        [36.35, -84.25], [36.05, -84.50], [35.65, -84.88], [35.20, -85.20],
+        [34.72, -85.56], [34.72, -85.72], [37.20, -85.72]
       ];
-      terrainG.appendChild(el("path", { d: pointsToPath(cumberlandOuter) + " Z", fill: "#C8CEB8", opacity: "0.52", stroke: "#99A684", "stroke-width": "1" }));
+      terrainG.appendChild(el("path", { d: pointsToPath(cumberlandOuter) + " Z", fill: "#C8CEB8", opacity: "0.48", stroke: "#99A684", "stroke-width": "1" }));
 
       const cumberlandHigh = [
         [36.55, -84.55], [36.44, -84.18], [36.14, -84.42], [35.72, -84.82],
@@ -307,41 +320,52 @@
       ];
       terrainG.appendChild(el("path", { d: pointsToPath(cumberlandHigh) + " Z", fill: "#B3BE9D", opacity: "0.48", stroke: "#889673", "stroke-width": "0.9" }));
 
+      const blackMtnBand = [
+        [37.04, -82.68], [36.90, -82.80], [36.86, -83.08], [36.98, -83.12], [37.08, -82.84]
+      ];
+      terrainG.appendChild(el("path", { d: pointsToPath(blackMtnBand) + " Z", fill: "#A8B594", opacity: "0.58", stroke: "#778663", "stroke-width": "0.9" }));
+
       // 2) Ridge & Valley diagonal Clinch Mountain spine
       const clinchBand = [
-        [36.60, -82.82], [36.44, -83.14], [36.24, -83.52], [36.05, -83.82],
-        [36.11, -83.88], [36.32, -83.56], [36.52, -83.17], [36.62, -82.92]
+        [36.82, -82.38], [36.60, -82.82], [36.44, -83.14], [36.24, -83.52], [36.05, -83.82],
+        [36.11, -83.88], [36.32, -83.56], [36.52, -83.17], [36.66, -82.88], [36.88, -82.46]
       ];
-      terrainG.appendChild(el("path", { d: pointsToPath(clinchBand) + " Z", fill: "#B6C19F", opacity: "0.62", stroke: "#7C8B69", "stroke-width": "1" }));
+      terrainG.appendChild(el("path", { d: pointsToPath(clinchBand) + " Z", fill: "#B6C19F", opacity: "0.60", stroke: "#7C8B69", "stroke-width": "1" }));
 
       const powellBand = [
         [36.62, -83.25], [36.48, -83.58], [36.31, -83.88], [36.35, -83.93],
         [36.52, -83.64], [36.64, -83.34]
       ];
-      terrainG.appendChild(el("path", { d: pointsToPath(powellBand) + " Z", fill: "#C4CCAE", opacity: "0.52", stroke: "#8D9B78", "stroke-width": "0.8" }));
+      terrainG.appendChild(el("path", { d: pointsToPath(powellBand) + " Z", fill: "#C4CCAE", opacity: "0.50", stroke: "#8D9B78", "stroke-width": "0.8" }));
 
-      // 3) Blue Ridge / Unicoi / Smokies highland mass (east)
+      // 3) Blue Ridge / Unicoi / Smokies / Pisgah / North GA highland mass (east & south)
       const blueRidgeOuter = [
-        [36.62, -81.62], [36.62, -82.18], [36.32, -82.38], [36.00, -82.92],
-        [35.80, -83.40], [35.58, -84.08], [35.24, -84.48], [34.96, -84.66],
-        [34.96, -81.62]
+        [37.20, -81.24], [36.95, -81.72], [36.62, -82.18], [36.32, -82.38],
+        [36.00, -82.92], [35.80, -83.40], [35.58, -84.08], [35.24, -84.48],
+        [34.64, -84.56], [34.64, -81.24]
       ];
-      terrainG.appendChild(el("path", { d: pointsToPath(blueRidgeOuter) + " Z", fill: "#B8C6A7", opacity: "0.62", stroke: "#829472", "stroke-width": "1" }));
+      terrainG.appendChild(el("path", { d: pointsToPath(blueRidgeOuter) + " Z", fill: "#B8C6A7", opacity: "0.58", stroke: "#829472", "stroke-width": "1" }));
 
       const blueRidgeMid = [
-        [36.58, -81.64], [36.50, -81.98], [36.18, -82.18], [36.00, -82.58],
-        [35.82, -83.14], [35.58, -83.72], [35.30, -84.18], [35.04, -84.46],
-        [34.96, -81.64]
+        [36.98, -81.24], [36.75, -81.62], [36.50, -81.98], [36.18, -82.18],
+        [36.00, -82.58], [35.82, -83.14], [35.58, -83.72], [35.30, -84.18],
+        [34.68, -84.22], [34.68, -81.24]
       ];
-      terrainG.appendChild(el("path", { d: pointsToPath(blueRidgeMid) + " Z", fill: "#9FB28D", opacity: "0.52", stroke: "#708460", "stroke-width": "0.9" }));
+      terrainG.appendChild(el("path", { d: pointsToPath(blueRidgeMid) + " Z", fill: "#9FB28D", opacity: "0.50", stroke: "#708460", "stroke-width": "0.9" }));
 
       const blueRidgeHigh = [
-        [36.22, -81.95], [36.10, -82.12], [35.85, -82.85], [35.64, -83.42],
-        [35.42, -83.92], [35.18, -84.12], [35.15, -81.75], [36.16, -81.72]
+        [36.74, -81.40], [36.54, -81.66], [36.22, -81.95], [36.10, -82.12],
+        [35.85, -82.85], [35.64, -83.42], [35.42, -83.92], [35.12, -84.02],
+        [34.72, -83.92], [34.72, -82.55], [35.32, -82.32], [36.12, -81.55]
       ];
-      terrainG.appendChild(el("path", { d: pointsToPath(blueRidgeHigh) + " Z", fill: "#8C9F7D", opacity: "0.42", stroke: "#5F7252", "stroke-width": "0.85" }));
+      terrainG.appendChild(el("path", { d: pointsToPath(blueRidgeHigh) + " Z", fill: "#8C9F7D", opacity: "0.40", stroke: "#5F7252", "stroke-width": "0.85" }));
 
-      // Extra alpine contour caps (Roan & Smokies)
+      // Extra alpine contour caps (Mt Rogers VA, Roan, Smokies, Pisgah)
+      const rogersCap = [
+        [36.70, -81.58], [36.66, -81.42], [36.60, -81.50], [36.64, -81.66]
+      ];
+      terrainG.appendChild(el("path", { d: pointsToPath(rogersCap) + " Z", fill: "#A98F73", opacity: "0.44", stroke: "#7D644B", "stroke-width": "0.9" }));
+
       const roanCap = [
         [36.17, -82.06], [36.11, -82.16], [36.05, -82.06], [36.12, -81.96]
       ];
@@ -352,21 +376,27 @@
       ];
       terrainG.appendChild(el("path", { d: pointsToPath(smokiesCap) + " Z", fill: "#A98F73", opacity: "0.42", stroke: "#7D644B", "stroke-width": "0.9" }));
 
-      // Ridge labels
+      const pisgahCap = [
+        [35.42, -82.78], [35.39, -83.02], [35.27, -83.00], [35.29, -82.75]
+      ];
+      terrainG.appendChild(el("path", { d: pointsToPath(pisgahCap) + " Z", fill: "#A98F73", opacity: "0.42", stroke: "#7D644B", "stroke-width": "0.9" }));
+
+      // Ridge labels (subtle background watermarks shifted clear of tight clusters)
       const ridgeLabels = [
-        { lat: 36.28, lng: -84.95, text: "CUMBERLAND PLATEAU", rot: -32 },
-        { lat: 36.26, lng: -83.54, text: "CLINCH MOUNTAIN", rot: -32 },
-        { lat: 35.64, lng: -83.44, text: "GREAT SMOKY MTNS", rot: -20 },
-        { lat: 35.34, lng: -84.12, text: "UNICOI / CHEROKEE", rot: -28 }
+        { lat: 36.22, lng: -85.12, text: "CUMBERLAND PLATEAU", rot: -32 },
+        { lat: 36.32, lng: -83.52, text: "CLINCH MOUNTAIN", rot: -32 },
+        { lat: 35.68, lng: -83.34, text: "GREAT SMOKY MTNS", rot: -20 },
+        { lat: 35.06, lng: -82.46, text: "PISGAH / BLUE RIDGE", rot: -22 },
+        { lat: 36.52, lng: -81.36, text: "MT ROGERS", rot: -16 }
       ];
       ridgeLabels.forEach((rl) => {
         const [x, y] = project(rl.lat, rl.lng);
         const t = el("text", {
           x, y,
-          fill: "rgba(38,54,44,0.52)",
-          "font-size": "9.5",
+          fill: "rgba(38,54,44,0.34)",
+          "font-size": "9",
           "font-weight": "700",
-          "letter-spacing": "1.6",
+          "letter-spacing": "1.5",
           "font-family": "JetBrains Mono, monospace",
           "text-anchor": "middle",
           transform: `rotate(${rl.rot} ${x} ${y})`
@@ -383,39 +413,43 @@
       // Tennessee River corridor
       [[35.96, -83.92], [35.84, -84.12], [35.73, -84.35], [35.56, -84.62], [35.32, -84.88], [35.12, -85.15], [35.06, -85.32], [35.12, -85.47], [35.02, -85.56]],
       // French Broad River
-      [[35.96, -83.92], [35.98, -83.55], [35.97, -83.20], [35.91, -82.92]],
+      [[35.96, -83.92], [35.98, -83.55], [35.97, -83.20], [35.91, -82.92], [35.62, -82.58], [35.25, -82.72]],
       // Clinch River
       [[36.58, -83.05], [36.48, -83.35], [36.28, -83.78], [36.18, -84.08], [35.95, -84.35]],
       // Ocoee River
       [[35.12, -84.72], [35.09, -84.58], [35.07, -84.45], [35.01, -84.36]]
     ];
-    const riverG = el("g", { fill: "none", stroke: state.showTerrain ? "#5D8CA4" : "#8FB3C4", "stroke-width": "2.2", "stroke-linecap": "round", opacity: "0.7" });
+    const riverG = el("g", { fill: "none", stroke: state.showTerrain ? "#5D8CA4" : "#8FB3C4", "stroke-width": "2.2", "stroke-linecap": "round", opacity: "0.68" });
     rivers.forEach((rv) => riverG.appendChild(el("path", { d: pointsToPath(rv) })));
     svg.appendChild(riverG);
 
     // Subtle State Names
     const stateTags = [
-      { lat: 36.64, lng: -84.85, t: "KY" },
-      { lat: 36.64, lng: -82.65, t: "VA" },
-      { lat: 35.42, lng: -82.62, t: "NC" },
-      { lat: 34.95, lng: -84.95, t: "GA" }
+      { lat: 35.86, lng: -85.42, t: "TN" },
+      { lat: 36.98, lng: -84.25, t: "KY" },
+      { lat: 36.92, lng: -82.12, t: "VA" },
+      { lat: 35.62, lng: -81.75, t: "NC" },
+      { lat: 34.82, lng: -84.78, t: "GA" }
     ];
     stateTags.forEach((s) => {
       const [x, y] = project(s.lat, s.lng);
-      const t = el("text", { x, y, fill: "#7A7363", "font-size": "11", "font-weight": "700", "font-family": "JetBrains Mono, monospace" });
+      const t = el("text", { x, y, fill: "#7A7363", "font-size": "11.5", "font-weight": "700", "font-family": "JetBrains Mono, monospace" });
       t.textContent = s.t;
       svg.appendChild(t);
     });
 
-    // City Reference Dots & Labels
+    // City Reference Dots & Labels (10 anchor towns across 5 states)
     const cities = [
       { name: "Chattanooga", lat: 35.045, lng: -85.309, dx: 8, dy: 12 },
       { name: "Knoxville", lat: 35.961, lng: -83.921, dx: 8, dy: 3 },
       { name: "Johnson City", lat: 36.313, lng: -82.353, dx: -8, dy: 14, anchor: "end" },
-      { name: "Bristol", lat: 36.595, lng: -82.189, dx: -7, dy: -6, anchor: "end" },
-      { name: "Rogersville", lat: 36.408, lng: -83.005, dx: 4, dy: 19, anchor: "middle" },
-      { name: "Tellico Plains", lat: 35.362, lng: -84.294, dx: -8, dy: -7, anchor: "end" },
-      { name: "Sevierville", lat: 35.868, lng: -83.562, dx: -8, dy: 12, anchor: "end" }
+      { name: "Bristol", lat: 36.595, lng: -82.189, dx: -8, dy: -6, anchor: "end" },
+      { name: "Rogersville", lat: 36.408, lng: -83.005, dx: 4, dy: 18, anchor: "middle" },
+      { name: "Tellico Plains", lat: 35.362, lng: -84.294, dx: -8, dy: -9, anchor: "end" },
+      { name: "Sevierville", lat: 35.868, lng: -83.562, dx: -8, dy: 11, anchor: "end" },
+      { name: "Asheville", lat: 35.595, lng: -82.551, dx: 8, dy: 4 },
+      { name: "Marion, VA", lat: 36.835, lng: -81.515, dx: 8, dy: -5 },
+      { name: "Helen, GA", lat: 34.702, lng: -83.732, dx: 8, dy: 4 }
     ];
     const cityG = el("g");
     cities.forEach((c) => {
@@ -424,46 +458,58 @@
       const lbl = el("text", {
         x: x + c.dx, y: y + c.dy,
         fill: "#2A3A33",
-        "font-size": "10.5",
+        "font-size": "10",
         "font-weight": "600",
         "font-family": "Plus Jakarta Sans, sans-serif",
         "text-anchor": c.anchor || "start",
-        style: "paint-order: stroke; stroke: rgba(245,242,235,0.88); stroke-width: 3px;"
+        style: "paint-order: stroke; stroke: rgba(245,242,235,0.9); stroke-width: 3px;"
       });
       lbl.textContent = c.name;
       cityG.appendChild(lbl);
     });
     svg.appendChild(cityG);
 
-    // Optional Famous Branded Benchmarks Layer
+    // Optional Famous Branded Benchmarks Layer (9 regional classics)
     const legendBench = document.getElementById("legend-benchmark");
     legendBench.hidden = !state.showBenchmarks;
     if (state.showBenchmarks) {
       const benchG = el("g", { id: "benchmark-layer" });
       const benchLabelOffsets = {
-        "bench-dragon": { dx: 0, dy: 20, anchor: "middle" },
+        "bench-dragon": { dx: -13, dy: 1, anchor: "end" },
         "bench-triangle": { dx: 0, dy: -11, anchor: "middle" },
-        "bench-snake": { dx: -8, dy: 20, anchor: "end" }
+        "bench-snake": { dx: -8, dy: 18, anchor: "end" },
+        "bench-cherohala": { dx: -2, dy: 52, anchor: "middle" },
+        "bench-back-dragon": { dx: 0, dy: -11, anchor: "middle" },
+        "bench-rattler": { dx: 10, dy: 4, anchor: "start" },
+        "bench-diamondback": { dx: 10, dy: 4, anchor: "start" },
+        "bench-moonshiner": { dx: 6, dy: -12, anchor: "middle" },
+        "bench-six-gap": { dx: -10, dy: 4, anchor: "end" }
       };
       DATA.benchmarks.forEach((b) => {
         benchG.appendChild(el("path", {
           d: pointsToPath(b.mapPath),
           fill: "none",
           stroke: "#8B2635",
-          "stroke-width": "3",
+          "stroke-width": "2.8",
           "stroke-dasharray": "5 4",
           "stroke-linecap": "round"
         }));
         const [bx, by] = project(b.center.lat, b.center.lng);
         benchG.appendChild(el("rect", {
-          x: bx - 5, y: by - 5, width: 10, height: 10, rx: 2,
+          x: bx - 4.5, y: by - 4.5, width: 9, height: 9, rx: 2,
           fill: "#FCFBF8", stroke: "#8B2635", "stroke-width": "2"
         }));
         const off = benchLabelOffsets[b.id] || { dx: 0, dy: -10, anchor: "middle" };
+        if (Math.abs(off.dy) > 25) {
+          benchG.appendChild(el("line", {
+            x1: bx, y1: by + 5, x2: bx + off.dx, y2: by + off.dy - 10,
+            stroke: "#8B2635", "stroke-width": "0.8", "stroke-dasharray": "2 2", opacity: "0.6"
+          }));
+        }
         const lbl = el("text", {
           x: bx + off.dx, y: by + off.dy,
           fill: "#8B2635",
-          "font-size": "10",
+          "font-size": "9.5",
           "font-weight": "700",
           "font-family": "JetBrains Mono, monospace",
           "text-anchor": off.anchor,
@@ -477,8 +523,10 @@
 
     // Road Corridors & Interactive Markers
     const pinNudge = {
-      "local-mullins-cove": [-5, 2],
-      "local-w-road": [5, -4]
+      "local-mullins-cove": [-8, 4],
+      "local-w-road": [8, -6],
+      "nc-215-beech-gap": [-8, 6],
+      "us-276-wagon-road-gap": [10, -4]
     };
     const routesG = el("g", { id: "routes-layer" });
     DATA.roads.forEach((r) => {
@@ -554,6 +602,77 @@
       routesG.appendChild(markerG);
     });
     svg.appendChild(routesG);
+
+    // Optional High-Elevation Paved Gaps Layer (▲ markers)
+    const legendGap = document.getElementById("legend-gap");
+    if (legendGap) legendGap.hidden = !state.showGaps;
+    if (state.showGaps && Array.isArray(DATA.highGaps)) {
+      const gapsG = el("g", { id: "gaps-layer" });
+      const gapOffsets = {
+        "gap-richland": { dx: 0, dy: 54, anchor: "middle" },
+        "gap-carvers": { dx: 14, dy: 4, anchor: "start" },
+        "gap-santeetlah": { dx: -12, dy: 10, anchor: "end" },
+        "gap-beech": { dx: 0, dy: 24, anchor: "middle" },
+        "gap-newfound": { dx: 0, dy: -12, anchor: "middle" },
+        "gap-wagon-road": { dx: 29, dy: -6, anchor: "start" },
+        "gap-soco": { dx: -10, dy: -2, anchor: "end" },
+        "gap-hogpen": { dx: 14, dy: -6, anchor: "start" }
+      };
+      DATA.highGaps.forEach((g) => {
+        const [gx, gy] = project(g.lat, g.lng);
+        const tri = `${gx},${gy - 8.5} ${gx - 7.5},${gy + 5.5} ${gx + 7.5},${gy + 5.5}`;
+        const gNode = el("g", {
+          class: g.linkedRoadId ? "map-marker" : "",
+          "data-gap-id": g.id,
+          role: g.linkedRoadId ? "button" : "img",
+          tabindex: g.linkedRoadId ? "0" : "-1",
+          "aria-label": `${g.name} (${g.elevationFt.toLocaleString()} ft)${g.linkedRoadId ? " — click to inspect corridor" : ""}`
+        });
+        const off = gapOffsets[g.id] || { dx: 0, dy: -10, anchor: "middle" };
+        if (Math.abs(off.dx) > 22) {
+          gNode.appendChild(el("line", {
+            x1: gx + 5,
+            y1: gy,
+            x2: gx + off.dx - 3,
+            y2: gy + off.dy - 3,
+            stroke: "#9A5A1A",
+            "stroke-width": "0.8",
+            "stroke-dasharray": "2 2",
+            opacity: "0.65"
+          }));
+        }
+        gNode.appendChild(el("polygon", {
+          points: tri,
+          fill: "#9A5A1A",
+          stroke: "#FCFBF8",
+          "stroke-width": "1.6"
+        }));
+        const lbl = el("text", {
+          x: gx + off.dx,
+          y: gy + off.dy,
+          fill: "#6F3E0E",
+          "font-size": "9",
+          "font-weight": "700",
+          "font-family": "JetBrains Mono, monospace",
+          "text-anchor": off.anchor,
+          style: "paint-order: stroke; stroke: rgba(252,251,248,0.92); stroke-width: 3px;"
+        });
+        lbl.textContent = `${g.name.split(" /")[0]} ${g.elevationFt.toLocaleString()}'`;
+        gNode.appendChild(lbl);
+        if (g.linkedRoadId) {
+          gNode.style.cursor = "pointer";
+          gNode.addEventListener("click", () => selectRoad(g.linkedRoadId, { openMobileSheet: true }));
+          gNode.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectRoad(g.linkedRoadId, { openMobileSheet: true });
+            }
+          });
+        }
+        gapsG.appendChild(gNode);
+      });
+      svg.appendChild(gapsG);
+    }
   }
 
   // ---------- Render Route Inspector HTML ----------
@@ -565,7 +684,10 @@
 
     return `
       <div class="inspector-top">
-        <span class="${shieldClass(road.roadClass)}">${escapeHtml(road.code)} · ${escapeHtml(road.roadClassLabel)}</span>
+        <div class="badge-group">
+          <span class="${shieldClass(road.roadClass)}">${escapeHtml(road.code)} · ${escapeHtml(road.roadClassLabel)}</span>
+          <span class="state-pill">${escapeHtml(road.state)}</span>
+        </div>
         <span class="inspector-region">${escapeHtml(road.counties)}</span>
       </div>
       <h3 class="inspector-name">${escapeHtml(road.name)}</h3>
@@ -757,7 +879,7 @@
       if (state.filterRegion !== "all" && r.region !== state.filterRegion) return false;
       if (state.filterVibe !== "all" && r.vibe !== state.filterVibe) return false;
       if (q) {
-        const hay = `${r.code} ${r.name} ${r.counties} ${r.regionLabel} ${r.endpoints} ${r.tagline} ${r.vibe}`.toLowerCase();
+        const hay = `${r.code} ${r.name} ${r.state} ${r.counties} ${r.regionLabel} ${r.endpoints} ${r.tagline} ${r.vibe}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -780,7 +902,7 @@
     countEl.textContent = `Showing ${roads.length} of ${DATA.roads.length} routes`;
 
     if (!roads.length) {
-      grid.innerHTML = `<div class="empty-state">No East Tennessee routes match your filters. Try clearing your search or switching Road Class back to All.</div>`;
+      grid.innerHTML = `<div class="empty-state">No routes match your filters. Try clearing your search or switching Road Class back to All.</div>`;
       return;
     }
 
@@ -794,7 +916,10 @@
         return `
           <article class="route-card ${isMatched ? "is-highlighted" : ""}">
             <div class="route-card-top">
-              <span class="${shieldClass(r.roadClass)}">${escapeHtml(r.code)}</span>
+              <div class="badge-group">
+                <span class="${shieldClass(r.roadClass)}">${escapeHtml(r.code)}</span>
+                <span class="state-pill">${escapeHtml(r.state)}</span>
+              </div>
               <span class="crowd-tag ${modCrowd}">${escapeHtml(r.crowdLevel)}</span>
             </div>
             <h3 class="route-card-title">${escapeHtml(r.name)}</h3>
@@ -824,6 +949,48 @@
     });
 
     bindTripButtons(grid);
+  }
+
+  // ---------- Render High-Elevation Paved Gaps ----------
+  function renderHighGaps() {
+    const grid = document.getElementById("gaps-grid");
+    if (!grid || !Array.isArray(DATA.highGaps)) return;
+
+    grid.innerHTML = DATA.highGaps
+      .map((g) => {
+        const linkedRoad = g.linkedRoadId ? getRoad(g.linkedRoadId) : null;
+        const terrainUrl = linkedRoad
+          ? buildRouteTerrainUrl(linkedRoad)
+          : g.routeStops
+          ? buildStopsTerrainUrl(g.routeStops)
+          : buildTerrainUrl(g.lat, g.lng, g.zoom);
+        const ctaLabel = linkedRoad || g.routeStops ? "Route Terrain ↗" : "Terrain View ↗";
+
+        return `
+          <article class="gap-card">
+            <div class="gap-card-top">
+              <span class="gap-elev">▲ ${g.elevationFt.toLocaleString()} ft</span>
+              <span class="state-pill">${escapeHtml(g.state)}</span>
+            </div>
+            <h3>${escapeHtml(g.name)}</h3>
+            <p class="gap-highway">${escapeHtml(g.highway)}</p>
+            <p class="gap-desc">${escapeHtml(g.highlight)}</p>
+            <p class="gap-note">${escapeHtml(g.seasonNote)}</p>
+            <div class="gap-actions">
+              ${linkedRoad ? `<button type="button" class="card-btn" data-inspect-gap-road="${linkedRoad.id}">Inspect Route</button>` : ""}
+              <a class="card-btn card-btn-terrain" href="${terrainUrl}" target="_blank" rel="noopener noreferrer">${ctaLabel}</a>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    grid.querySelectorAll("[data-inspect-gap-road]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-inspect-gap-road");
+        selectRoad(id, { scrollToAtlas: true, openMobileSheet: window.innerWidth <= 960 });
+      });
+    });
   }
 
   // ---------- Render Terrain Mode Scouting Patterns & Regional Launchers ----------
@@ -1012,7 +1179,7 @@
     // Drawer list
     const listEl = document.getElementById("drawer-list");
     if (!roads.length) {
-      listEl.innerHTML = `<div class="drawer-empty">Your roadbook is empty.<br/>Click <strong>+ Trip</strong> on any corridor or load one of the four curated day loops to assemble a custom multi-stop Google Maps route.</div>`;
+      listEl.innerHTML = `<div class="drawer-empty">Your roadbook is empty.<br/>Click <strong>+ Trip</strong> on any corridor or load one of the six curated day loops to assemble a custom multi-stop Google Maps route.</div>`;
     } else {
       listEl.innerHTML = roads
         .map(
@@ -1099,8 +1266,8 @@
     }
     const roads = state.tripIds.map((id) => getRoad(id));
     const lines = [
-      "RIDGE & SWITCHBACK — Greater East Tennessee Roadbook",
-      "====================================================",
+      "RIDGE & SWITCHBACK — Southern Appalachian Roadbook",
+      "==================================================",
       ""
     ];
     roads.forEach((r, i) => {
@@ -1147,6 +1314,18 @@
       btn.setAttribute("aria-pressed", String(state.showBenchmarks));
       renderAtlas();
     });
+
+    // High-Elevation Gaps toggle
+    const toggleGapsBtn = document.getElementById("toggle-gaps");
+    if (toggleGapsBtn) {
+      toggleGapsBtn.addEventListener("click", (e) => {
+        state.showGaps = !state.showGaps;
+        const btn = e.currentTarget;
+        btn.classList.toggle("active", state.showGaps);
+        btn.setAttribute("aria-pressed", String(state.showGaps));
+        renderAtlas();
+      });
+    }
 
     // Atlas class pills
     document.querySelectorAll("[data-atlas-class]").forEach((pill) => {
@@ -1252,6 +1431,7 @@
   // ---------- Initialize ----------
   renderMatcher();
   renderAtlas();
+  renderHighGaps();
   renderScouting();
   renderLoops();
   renderSeasonsAndEtiquette();
