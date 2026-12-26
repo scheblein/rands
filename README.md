@@ -2,7 +2,7 @@
 
 **Greater East Tennessee's Unbranded Curvy Roads** — a static regional travel-planning and marketing website built for drivers and motorcyclists who want to go beyond Tail of the Dragon, Devil's Triangle, and The Snake.
 
-**Live GitHub Pages URL:** https://scheblein.github.io/rands/
+Configured for **Cloudflare Workers Static Assets** via `wrangler.jsonc` (serving `./public` directly from Cloudflare's edge with no Worker script required).
 
 ## What's Inside
 
@@ -15,21 +15,35 @@
 - **Elevation & Curvature Charts** — High-DPI `<canvas>` profile plots color-coded for tight technical vs. sweeping segments.
 - **Terrain Mode Scouting Clinic & 4 Curated Day Loops** — Learn to read escarpments, water gaps, perpendicular ridge crossings, and forest dead-ends, or load a ready-made loop into the `localStorage`-backed **Trip Loop Builder** with clipboard copy and print-friendly roadbook styling.
 
-## Site Files
+## Repository Structure
 
-- `index.html` — Semantic page layout and inline SVG favicon
-- `styles.css` — Responsive design system and `@media print` roadbook styles
-- `data.js` — Route metadata, coordinates, elevation/curvature arrays, loops, and scouting sectors
-- `app.js` — Interactive SVG atlas, canvas telemetry charts, filtering/sorting, and Trip Builder logic
-- `assets/hero-ridge.png` — Editorial Appalachian ridge road hero artwork
-- `.nojekyll` — Disables Jekyll processing so GitHub Pages serves static files directly
+- `wrangler.jsonc` — Cloudflare Workers Static Assets config (`assets.directory: "./public"`)
+- `public/index.html` — Semantic page layout and inline SVG favicon
+- `public/styles.css` — Responsive design system and `@media print` roadbook styles
+- `public/data.js` — Route metadata, coordinates, elevation/curvature arrays, loops, and scouting sectors
+- `public/app.js` — Interactive SVG atlas, canvas telemetry charts, filtering/sorting, and Trip Builder logic
+- `public/assets/hero-ridge.png` — Editorial Appalachian ridge road hero artwork
+
+## Deploy to Cloudflare Workers
+
+### Via Cloudflare Dashboard (Git integration)
+1. Go to **Workers & Pages → Create → Import a repository**.
+2. Select **`scheblein/rands`** (production branch: `main`).
+3. Leave the **Build command** empty and use the default **Deploy command** (`npx wrangler deploy`) — Cloudflare reads `wrangler.jsonc` automatically and deploys `./public`.
+
+### Via Wrangler CLI
+```bash
+npx wrangler deploy
+```
 
 ## Local Preview
 
-This is a zero-build static site. Serve the repository root with any static HTTP server, for example:
+Serve `./public` with Wrangler or any static HTTP server:
 
 ```bash
-python3 -m http.server 8000
+npx wrangler dev
+# or
+python3 -m http.server 8000 --directory public
 ```
 
-Then visit `http://localhost:8000` in your browser.
+Then visit the printed URL (or `http://localhost:8000`) in your browser.
