@@ -89,7 +89,23 @@
 
   // ---------- Google Maps URL Builders ----------
   function buildTerrainUrl(lat, lng, zoom) {
-    return `https://www.google.com/maps/@${lat.toFixed(4)},${lng.toFixed(4)},${zoom}z/data=!5m1!1e4`;
+    return `https://www.google.com/maps/@?api=1&map_action=map&center=${lat.toFixed(4)}%2C${lng.toFixed(4)}&zoom=${zoom}&basemap=terrain`;
+  }
+
+  function buildRouteTerrainUrl(road) {
+    const stops = [road.originQuery];
+    if (road.waypointsQuery) {
+      road.waypointsQuery
+        .split("|")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .forEach((w) => stops.push(w));
+    }
+    stops.push(road.destinationQuery);
+    const path = stops
+      .map((s) => encodeURIComponent(s).replace(/%20/g, "+"))
+      .join("/");
+    return `https://www.google.com/maps/dir/${path}/data=!4m2!4m1!3e0!5m1!1e4?basemap=terrain`;
   }
 
   function buildDirectionsUrl(road) {
@@ -111,16 +127,23 @@
     const origin = roads[0].originQuery;
     const destination = roads[roads.length - 1].destinationQuery;
     const midWaypoints = [];
+    const pushWaypoints = (wq) => {
+      if (!wq) return;
+      wq.split("|")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .forEach((w) => midWaypoints.push(w));
+    };
     roads.forEach((r, idx) => {
       if (idx === 0) {
-        if (r.waypointsQuery) midWaypoints.push(r.waypointsQuery);
+        pushWaypoints(r.waypointsQuery);
         midWaypoints.push(r.destinationQuery);
       } else if (idx === roads.length - 1) {
         midWaypoints.push(r.originQuery);
-        if (r.waypointsQuery) midWaypoints.push(r.waypointsQuery);
+        pushWaypoints(r.waypointsQuery);
       } else {
         midWaypoints.push(r.originQuery);
-        if (r.waypointsQuery) midWaypoints.push(r.waypointsQuery);
+        pushWaypoints(r.waypointsQuery);
         midWaypoints.push(r.destinationQuery);
       }
     });
@@ -536,7 +559,7 @@
   // ---------- Render Route Inspector HTML ----------
   function buildInspectorHtml(road, canvasId) {
     const inTrip = state.tripIds.includes(road.id);
-    const terrainUrl = buildTerrainUrl(road.center.lat, road.center.lng, road.center.zoom);
+    const terrainUrl = buildRouteTerrainUrl(road);
     const dirUrl = buildDirectionsUrl(road);
     const pitStopsHtml = road.pitStops.map((s) => `<li>${escapeHtml(s)}</li>`).join("");
 
@@ -764,7 +787,7 @@
     grid.innerHTML = roads
       .map((r) => {
         const inTrip = state.tripIds.includes(r.id);
-        const terrainUrl = buildTerrainUrl(r.center.lat, r.center.lng, r.center.zoom);
+        const terrainUrl = buildRouteTerrainUrl(r);
         const isMatched = activeMatcherObj && activeMatcherObj.roadIds.includes(r.id) && r.id === state.selectedRoadId;
         const modCrowd = r.crowdScore >= 4 ? "crowd-mod" : "";
 
@@ -1083,7 +1106,7 @@
     roads.forEach((r, i) => {
       lines.push(`${i + 1}. ${r.code} — ${r.name} (${r.distanceMiles} mi, +${r.elevGainFt.toLocaleString()} ft)`);
       lines.push(`   Endpoints: ${r.endpoints}`);
-      lines.push(`   Terrain Mode: ${buildTerrainUrl(r.center.lat, r.center.lng, r.center.zoom)}`);
+      lines.push(`   Terrain Mode: ${buildRouteTerrainUrl(r)}`);
       lines.push(`   Caution: ${r.surfaceWarning}`);
       lines.push("");
     });
