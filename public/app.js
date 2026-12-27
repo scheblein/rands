@@ -287,7 +287,7 @@
     // 5-State Southern Appalachian border lines (TN, KY, VA, NC, GA)
     const stateLines = [
       // TN / KY-VA northern border line (~36.59–36.60 lat)
-      [[36.59, -85.72], [36.595, -84.2], [36.595, -83.1], [36.60, -81.65]],
+      [[36.59, -86.02], [36.595, -84.2], [36.595, -83.1], [36.60, -81.65]],
       // KY / VA ridge border running northeast from Cumberland Gap
       [[36.60, -83.67], [36.74, -83.22], [36.93, -82.86], [37.07, -82.58], [37.20, -82.34]],
       // VA / NC northern NC line east of TN tri-point
@@ -295,7 +295,7 @@
       // TN / NC crest border sweeping down the Appalachians
       [[36.60, -81.65], [36.36, -81.82], [36.12, -82.08], [36.02, -82.38], [35.93, -82.85], [35.76, -83.10], [35.58, -83.52], [35.46, -83.94], [35.22, -84.05], [35.00, -84.32]],
       // TN / GA southern border line (~34.99 lat)
-      [[34.99, -85.72], [34.99, -84.32]],
+      [[34.99, -86.02], [34.99, -84.32]],
       // NC / GA border east of tri-point (~34.99–35.00 lat)
       [[35.00, -84.32], [34.99, -83.11]]
     ];
@@ -311,7 +311,7 @@
       const cumberlandOuter = [
         [37.20, -83.55], [36.95, -83.15], [36.62, -83.60], [36.58, -84.15],
         [36.35, -84.25], [36.05, -84.50], [35.65, -84.88], [35.20, -85.20],
-        [34.72, -85.56], [34.72, -85.72], [37.20, -85.72]
+        [34.72, -85.56], [34.72, -86.02], [37.20, -86.02]
       ];
       terrainG.appendChild(el("path", { d: pointsToPath(cumberlandOuter) + " Z", fill: "#C8CEB8", opacity: "0.48", stroke: "#99A684", "stroke-width": "1" }));
 
@@ -426,7 +426,7 @@
 
     // Subtle State Names
     const stateTags = [
-      { lat: 35.86, lng: -85.42, t: "TN" },
+      { lat: 35.98, lng: -85.72, t: "TN" },
       { lat: 36.98, lng: -84.25, t: "KY" },
       { lat: 36.92, lng: -82.12, t: "VA" },
       { lat: 35.62, lng: -81.75, t: "NC" },
@@ -478,7 +478,7 @@
       const benchLabelOffsets = {
         "bench-dragon": { dx: -13, dy: 1, anchor: "end" },
         "bench-triangle": { dx: 0, dy: -11, anchor: "middle" },
-        "bench-snake": { dx: -8, dy: 18, anchor: "end" },
+        "bench-snake": { dx: -12, dy: 6, anchor: "end" },
         "bench-cherohala": { dx: -2, dy: 52, anchor: "middle" },
         "bench-back-dragon": { dx: 0, dy: -11, anchor: "middle" },
         "bench-rattler": { dx: 10, dy: 4, anchor: "start" },
@@ -538,7 +538,11 @@
       "local-henson-hotwater": [-10, -8],
       "local-english-mountain": [-8, -12],
       "tn-30-reliance": [-12, -16],
-      "tn-91-stoney-creek": [-4, 10]
+      "tn-91-stoney-creek": [-4, 10],
+      "tn-285-spencer-falls": [-10, -8],
+      "tn-70-va-70-kyles-ford": [6, -8],
+      "us-321-watauga-lake": [8, -10],
+      "us-221-yonahlossee": [10, 14]
     };
     const routesG = el("g", { id: "routes-layer" });
     DATA.roads.forEach((r) => {
@@ -622,17 +626,17 @@
       const gapsG = el("g", { id: "gaps-layer" });
       const gapOffsets = {
         "gap-richland": { dx: 0, dy: 54, anchor: "middle" },
-        "gap-carvers": { dx: 24, dy: 4, anchor: "start" },
+        "gap-carvers": { dx: 34, dy: -12, anchor: "start" },
         "gap-santeetlah": { dx: 0, dy: 72, anchor: "middle" },
         "gap-beech": { dx: 0, dy: 24, anchor: "middle" },
         "gap-newfound": { dx: 0, dy: -12, anchor: "middle" },
         "gap-wagon-road": { dx: 29, dy: -6, anchor: "start" },
         "gap-elk-garden": { dx: 16, dy: -8, anchor: "start" },
         "gap-soco": { dx: -10, dy: -2, anchor: "end" },
-        "gap-iron-mtn": { dx: 26, dy: -24, anchor: "start" },
+        "gap-iron-mtn": { dx: 68, dy: -32, anchor: "start" },
         "gap-black-mtn": { dx: -16, dy: 8, anchor: "end" },
         "gap-hogpen": { dx: 14, dy: -6, anchor: "start" },
-        "gap-indian-grave": { dx: -18, dy: -7, anchor: "end" },
+        "gap-indian-grave": { dx: -18, dy: -10, anchor: "end" },
         "gap-spivey": { dx: 12, dy: 25, anchor: "start" },
         "gap-devil-fork": { dx: -16, dy: -14, anchor: "end" }
       };
