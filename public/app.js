@@ -526,13 +526,19 @@
     // Road Corridors & Interactive Markers
     const pinNudge = {
       "local-mullins-cove": [-8, 4],
-      "local-w-road": [8, -6],
+      "local-w-road": [6, -2],
       "nc-215-beech-gap": [-8, 6],
       "us-276-wagon-road-gap": [10, -4],
       "tn-143-roan": [8, -4],
       "tn-107-iron-mtn": [0, 8],
       "tn-352-devil-fork": [0, 4],
-      "us-58-mount-rogers": [-10, 8]
+      "us-58-mount-rogers": [-10, 8],
+      "tn-339-jones-cove": [-6, 8],
+      "local-soddy-montlake": [14, -4],
+      "local-henson-hotwater": [-10, -8],
+      "local-english-mountain": [-8, -12],
+      "tn-30-reliance": [-12, -16],
+      "tn-91-stoney-creek": [-4, 10]
     };
     const routesG = el("g", { id: "routes-layer" });
     DATA.roads.forEach((r) => {
@@ -617,7 +623,7 @@
       const gapOffsets = {
         "gap-richland": { dx: 0, dy: 54, anchor: "middle" },
         "gap-carvers": { dx: 24, dy: 4, anchor: "start" },
-        "gap-santeetlah": { dx: -12, dy: 10, anchor: "end" },
+        "gap-santeetlah": { dx: 0, dy: 72, anchor: "middle" },
         "gap-beech": { dx: 0, dy: 24, anchor: "middle" },
         "gap-newfound": { dx: 0, dy: -12, anchor: "middle" },
         "gap-wagon-road": { dx: 29, dy: -6, anchor: "start" },
@@ -628,7 +634,7 @@
         "gap-hogpen": { dx: 14, dy: -6, anchor: "start" },
         "gap-indian-grave": { dx: -18, dy: -7, anchor: "end" },
         "gap-spivey": { dx: 12, dy: 25, anchor: "start" },
-        "gap-devil-fork": { dx: -18, dy: -7, anchor: "end" }
+        "gap-devil-fork": { dx: -16, dy: -14, anchor: "end" }
       };
       DATA.highGaps.forEach((g) => {
         const [gx, gy] = project(g.lat, g.lng);
