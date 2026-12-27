@@ -513,72 +513,7 @@ code {
   color: #FCFBF8;
 }
 
-/* ==========================================================================
-   Route Curation Guardrails Bar & Paved Badges
-   ========================================================================== */
-.guardrails-bar {
-  background: var(--spruce);
-  color: #FCFBF8;
-  border-bottom: 1px solid rgba(252, 251, 248, 0.14);
-  padding-block: 1rem;
-}
-
-.guardrails-inner {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem 1.75rem;
-}
-
-.guardrail-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-}
-
-.guardrail-check {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: rgba(252, 251, 248, 0.16);
-  color: #F4B886;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.guardrail-item strong {
-  display: block;
-  font-size: 0.88rem;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.guardrail-item span {
-  display: block;
-  font-size: 0.78rem;
-  color: rgba(252, 251, 248, 0.78);
-  line-height: 1.35;
-}
-
-.surface-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.32rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 0.22rem 0.52rem;
-  border-radius: 4px;
-  background: var(--state-soft);
-  color: var(--spruce);
-  border: 1px solid rgba(32, 69, 56, 0.22);
-  margin-bottom: 0.65rem;
-}
+/* State Badge Pill */
 
 .state-pill {
   display: inline-flex;
@@ -592,13 +527,6 @@ code {
   background: var(--bg-alt, rgba(26, 39, 34, 0.06));
   color: var(--ink-muted);
   border: 1px solid var(--border);
-}
-
-@media (max-width: 760px) {
-  .guardrails-inner {
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
-  }
 }
 
 /* ==========================================================================
@@ -1396,7 +1324,7 @@ code {
 }
 
 /* ==========================================================================
-   High-Elevation Paved Appalachian Gaps
+   High-Elevation Appalachian Gaps
    ========================================================================== */
 .section-gaps {
   background: var(--surface);
@@ -1518,24 +1446,6 @@ code {
 .gap-actions .card-btn {
   font-size: 0.76rem;
   padding: 0.44rem 0.58rem;
-}
-
-.gaps-guardrail-note {
-  margin-top: 1.5rem;
-  padding: 1rem 1.2rem;
-  border-radius: var(--radius-md);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--spruce);
-  font-size: 0.84rem;
-  color: var(--ink-muted);
-  line-height: 1.5;
-}
-.gaps-guardrail-note p {
-  margin: 0.3rem 0 0;
-}
-.gaps-guardrail-note strong {
-  color: var(--ink);
 }
 
 /* ==========================================================================

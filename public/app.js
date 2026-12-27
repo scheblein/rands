@@ -655,7 +655,7 @@
     });
     svg.appendChild(routesG);
 
-    // Optional High-Elevation Paved Gaps Layer (▲ markers)
+    // Optional High-Elevation Mountain Gaps Layer (▲ markers)
     const legendGap = document.getElementById("legend-gap");
     if (legendGap) legendGap.hidden = !state.showGaps;
     if (state.showGaps && Array.isArray(DATA.highGaps)) {
@@ -752,7 +752,6 @@
       </div>
       <h3 class="inspector-name">${escapeHtml(road.name)}</h3>
       <p class="inspector-endpoints">${escapeHtml(road.endpoints)}</p>
-      <div class="surface-pill">✓ ${escapeHtml(road.surface || "100% Paved")} · ${escapeHtml(road.routeType || "Continuous Through-Road")}</div>
 
       <div class="driver-score-box">
         <div class="driver-score-head">
@@ -1007,7 +1006,6 @@
             </div>
             <h3 class="route-card-title">${escapeHtml(r.name)}</h3>
             <p class="route-card-region">${escapeHtml(r.regionLabel)} · ${escapeHtml(r.counties)}</p>
-            <div class="surface-pill">✓ ${escapeHtml(r.surface || "100% Paved")} · ${escapeHtml(r.routeType === "Full Paved Loop" ? "Full Loop" : "Through-Road")}</div>
             <p class="route-card-tagline">${escapeHtml(r.tagline)}</p>
             <div class="route-card-metrics">
               <span>${r.distanceMiles} mi</span>
@@ -1034,7 +1032,7 @@
     bindTripButtons(grid);
   }
 
-  // ---------- Render High-Elevation Paved Gaps ----------
+  // ---------- Render High-Elevation Mountain Gaps ----------
   function renderHighGaps() {
     const grid = document.getElementById("gaps-grid");
     if (!grid || !Array.isArray(DATA.highGaps)) return;

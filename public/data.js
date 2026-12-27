@@ -13,20 +13,6 @@ window.EAST_TN_DATA = {
     maxLng: -81.20
   },
 
-  guardrails: [
-    {
-      label: "100% Paved Asphalt",
-      detail: "Zero dirt tracks, unpaved forest lanes, or gravel spurs."
-    },
-    {
-      label: "No Dead-Ends",
-      detail: "Every corridor connects paved highways end-to-end or completes a full paved loop."
-    },
-    {
-      label: "Honest Surface & Grade Notes",
-      detail: "Verified elevation, fuel gaps, and tight-turn cautions for street cars and motorcycles."
-    }
-  ],
 
   roads: [
     {
@@ -34,7 +20,7 @@ window.EAST_TN_DATA = {
       index: 1,
       code: "US-19W",
       name: "Spivey Mountain Corridor",
-      tagline: "Relentless paved switchbacks over the Unicoi crest between Erwin and Burnsville, NC.",
+      tagline: "Relentless switchbacks over the Unicoi crest between Erwin and Burnsville, NC.",
       roadClass: "federal",
       roadClassLabel: "Federal / US",
       state: "TN / NC",
@@ -55,7 +41,7 @@ window.EAST_TN_DATA = {
       crowdScore: 2,
       vibe: "Technical Hairpins",
       insteadOf: "snake",
-      insteadOfNote: "Pair with paved TN-395 Rock Creek for the tightest unbranded loop north of Asheville.",
+      insteadOfNote: "Pair with TN-395 Rock Creek for the tightest unbranded loop north of Asheville.",
       center: { lat: 36.0630, lng: -82.4180, zoom: 11 },
       mapPath: [
         [36.1310, -82.4260],
@@ -72,14 +58,14 @@ window.EAST_TN_DATA = {
       originQuery: "Erwin, TN",
       destinationQuery: "Burnsville, NC",
       waypointsQuery: "Spivey Gap, TN",
-      terrainInsight: "Look southeast of Erwin in Google Maps Terrain mode: contour lines pile up against the Unicoi escarpment while I-26 cuts straight over Sams Gap just miles west. US-19W keeps the serpentine paved alignment over 3,261-ft Spivey Gap and drops through rural Yancey County to Burnsville.",
-      description: "Bypassed decades ago when I-26 pulled commercial traffic away through Sams Gap, old US-19W climbs continuously south out of Erwin along Spivey Creek into a shaded tunnel of hemlock and rhododendron, crests 3,261-ft Spivey Gap, and descends through Bee Log and paved Yancey County backroads into Burnsville.",
+      terrainInsight: "Look southeast of Erwin in Google Maps Terrain mode: contour lines pile up against the Unicoi escarpment while I-26 cuts straight over Sams Gap just miles west. US-19W keeps the serpentine alignment over 3,261-ft Spivey Gap and drops through rural Yancey County to Burnsville.",
+      description: "Bypassed decades ago when I-26 pulled commercial traffic away through Sams Gap, old US-19W climbs continuously south out of Erwin along Spivey Creek into a shaded tunnel of hemlock and rhododendron, crests 3,261-ft Spivey Gap, and descends through Bee Log and Yancey County backroads into Burnsville.",
       pitStops: [
         "Downtown Erwin coffee & local diners",
         "Spivey Gap TN–NC crest pullouts (3,261 ft)",
         "Historic Burnsville town square & fuel (US-19E)"
       ],
-      surfaceWarning: "Shaded, damp asphalt persists under dense hemlock canopy well after rain. Lower US-19W through Cane River is under multi-year post-Helene NCDOT bridge reconstruction — Google Maps routes cleanly around the work via paved Coxes Creek / Jacks Creek Rd into Burnsville; check TDOT SmartWay and DriveNC.gov.",
+      surfaceWarning: "Shaded, damp asphalt persists under dense hemlock canopy well after rain. Lower US-19W through Cane River is under multi-year post-Helene NCDOT bridge reconstruction — Google Maps routes cleanly around the work via Coxes Creek / Jacks Creek Rd into Burnsville; check TDOT SmartWay and DriveNC.gov.",
       bestSeason: "May – October"
     },
     {
@@ -87,7 +73,7 @@ window.EAST_TN_DATA = {
       index: 2,
       code: "US-64",
       name: "Ocoee River Gorge",
-      tagline: "Fast paved river-carved sweepers past Olympic whitewater rapids and sheer granite bluffs.",
+      tagline: "Fast river-carved sweepers past Olympic whitewater rapids and sheer granite bluffs.",
       roadClass: "federal",
       roadClassLabel: "Federal / US",
       state: "TN",
@@ -98,7 +84,7 @@ window.EAST_TN_DATA = {
       counties: "Polk County",
       endpoints: "Parksville Lake (US-411) → Ocoee Gorge → Ducktown (TN-68)",
       distanceMiles: 19,
-      loopDistanceNote: "Continuous paved U.S. highway linking TN-68 & US-411",
+      loopDistanceNote: "U.S. highway linking TN-68 & US-411",
       driveMinutes: 29,
       elevMinFt: 840,
       elevMaxFt: 1750,
@@ -108,7 +94,7 @@ window.EAST_TN_DATA = {
       crowdScore: 4,
       vibe: "River Gorge Sweepers",
       insteadOf: "dragon",
-      insteadOfNote: "Trades tight first-gear flicks for wide, flowing paved canyon sweepers alongside roaring water.",
+      insteadOfNote: "Trades tight first-gear flicks for wide, flowing canyon sweepers alongside roaring water.",
       center: { lat: 35.0950, lng: -84.5340, zoom: 12 },
       mapPath: [
         [35.0930, -84.6480],
@@ -125,7 +111,7 @@ window.EAST_TN_DATA = {
       originQuery: "Parksville Lake, TN",
       destinationQuery: "Ducktown, TN",
       waypointsQuery: "",
-      terrainInsight: "Zoom into Polk County in Terrain mode and trace the deep notch where the Ocoee River slices between Big Frog Mountain and Bean Mountain. Every pinch of dark relief shading directly predicts the cliff-hugging sweepers along the paved old Copper Road corridor.",
+      terrainInsight: "Zoom into Polk County in Terrain mode and trace the deep notch where the Ocoee River slices between Big Frog Mountain and Bean Mountain. Every pinch of dark relief shading directly predicts the cliff-hugging sweepers along the old Copper Road corridor.",
       description: "America's first designated National Forest Scenic Byway (1988) hugs the north bank of the Ocoee River through a rugged 15-mile canyon cut into Cherokee National Forest. High-visibility sweepers track granite bluffs and churning class III–IV rapids past the 1996 Olympic slalom venue before climbing smoothly to TN-68 in Ducktown.",
       pitStops: [
         "Ocoee Whitewater Center (1996 Olympic course)",
@@ -140,7 +126,7 @@ window.EAST_TN_DATA = {
       index: 3,
       code: "US-25W",
       name: "Old Jellico Mountain Highway",
-      tagline: "The forgotten pre-interstate paved two-lane climbing the Cumberland ridges left behind by I-75.",
+      tagline: "The forgotten pre-interstate two-lane climbing the Cumberland ridges left behind by I-75.",
       roadClass: "federal",
       roadClassLabel: "Federal / US",
       state: "TN",
@@ -179,13 +165,13 @@ window.EAST_TN_DATA = {
       destinationQuery: "Jellico, TN",
       waypointsQuery: "LaFollette, TN|Duff, TN|Morley, TN",
       terrainInsight: "In Terrain mode, compare the broad bulldozer cut of I-75 with the delicate yellow thread of US-25W immediately beside it. The old federal route refuses to blast through mountain spurs—it wraps gracefully around every sandstone nose between Caryville and Jellico.",
-      description: "Before I-75 carved a straight corridor over Jellico Mountain, north–south travelers spent an hour dancing through coal hollows and sweeping ridge bends on US-25W. Today the interstate siphons away virtually all through traffic, leaving a nostalgic paved Appalachian two-lane dotted with state parks and rolling valley overlooks.",
+      description: "Before I-75 carved a straight corridor over Jellico Mountain, north–south travelers spent an hour dancing through coal hollows and sweeping ridge bends on US-25W. Today the interstate siphons away virtually all through traffic, leaving a nostalgic Appalachian two-lane dotted with state parks and rolling valley overlooks.",
       pitStops: [
         "Cove Lake State Park (Caryville)",
         "Historic coal-hollow crossroads",
         "Indian Mountain State Park (Jellico)"
       ],
-      surfaceWarning: "Pre-interstate paved highway with residential driveways and occasional cross-traffic; I-75 siphons away almost all commercial traffic.",
+      surfaceWarning: "Pre-interstate highway with residential driveways and occasional cross-traffic; I-75 siphons away almost all commercial traffic.",
       bestSeason: "April – November"
     },
     {
@@ -193,7 +179,7 @@ window.EAST_TN_DATA = {
       index: 4,
       code: "TN-30",
       name: "Walden's Ridge, Dry Fork Gulf & Spencer Mountain",
-      tagline: "Four back-to-back paved escarpment walls from Dayton to US-70S — Walden's Ridge, Mount Crest, Dry Fork Gulf, and the 900-ft Spencer Mountain drop.",
+      tagline: "Four back-to-back escarpment walls from Dayton to US-70S — Walden's Ridge, Mount Crest, Dry Fork Gulf, and the 900-ft Spencer Mountain drop.",
       roadClass: "state",
       roadClassLabel: "State Route",
       state: "TN",
@@ -214,7 +200,7 @@ window.EAST_TN_DATA = {
       crowdScore: 2,
       vibe: "Technical Hairpins",
       insteadOf: "triangle",
-      insteadOfNote: "Replaces one crowded loop with four continuous paved Cumberland Plateau escarpment walls from US-27 all the way to US-70S.",
+      insteadOfNote: "Replaces one crowded loop with four continuous Cumberland Plateau escarpment walls from US-27 all the way to US-70S.",
       center: { lat: 35.6100, lng: -85.2000, zoom: 10 },
       mapPath: [
         [35.4940, -85.0120],
@@ -234,14 +220,14 @@ window.EAST_TN_DATA = {
       destinationQuery: "US-70S & TN-30, McMinnville, TN",
       waypointsQuery: "Pikeville, TN",
       terrainInsight: "Look west of Dayton in Google Maps Terrain mode: TN-30 slices straight across the entire Cumberland Plateau grain — climbing 1,200 ft up Walden's Ridge, dropping into Sequatchie Valley at Pikeville, scaling Mount Crest, diving 900 ft through Dry Fork Gulf up into Spencer, and plunging another 900 ft down Spencer Mountain's western switchbacks across Rocky River to US-70S.",
-      description: "Running 57.6 uninterrupted paved miles from US-27 in Dayton to TN-30's official western terminus at US-70S just east of McMinnville, this corridor links four distinct escarpment switchback walls across Walden's Ridge, Sequatchie Valley, Dry Fork Gulf, and Spencer Mountain — stopping right where the road flattens onto the Highland Rim without dragging you into town stoplights.",
+      description: "Running 57.6 uninterrupted miles from US-27 in Dayton to TN-30's official western terminus at US-70S just east of McMinnville, this corridor links four distinct escarpment switchback walls across Walden's Ridge, Sequatchie Valley, Dry Fork Gulf, and Spencer Mountain — stopping right where the road flattens onto the Highland Rim without dragging you into town stoplights.",
       pitStops: [
         "Rhea County Courthouse Museum (Dayton)",
         "Sequatchie Valley diners & fuel (Pikeville)",
-        "Fall Creek Falls State Park (paved detour via TN-284) & Mel's Old Times Cafe (Spencer)",
+        "Fall Creek Falls State Park (detour via TN-284) & Mel's Old Times Cafe (Spencer)",
         "US-70S / TN-127 western terminus (4 mi east of McMinnville & near Rock Island State Park)"
       ],
-      surfaceWarning: "100% paved state highway with four sustained 900–1,200 ft escarpment grades both ways — use engine braking, watch for slow logging trucks, and note the Eastern/Central time-zone transition on the plateau.",
+      surfaceWarning: "Four sustained 900–1,200 ft escarpment grades both ways — use engine braking, watch for slow logging trucks, and note the Eastern/Central time-zone transition on the plateau.",
       bestSeason: "April – November"
     },
     {
@@ -260,7 +246,7 @@ window.EAST_TN_DATA = {
       counties: "Hawkins & Hancock Counties",
       endpoints: "Rogersville → Sneedville (TN-66) → Mooresburg (TN-31)",
       distanceMiles: 44,
-      loopDistanceNote: "Full double ridge-crossing paved connector",
+      loopDistanceNote: "Full double ridge-crossing connector",
       driveMinutes: 74,
       elevMinFt: 1150,
       elevMaxFt: 2520,
@@ -294,7 +280,7 @@ window.EAST_TN_DATA = {
         "Clinch River Market (Sneedville fuel & snack break)",
         "Clinch Mountain Lookout (short side trip on US-25E)"
       ],
-      surfaceWarning: "Steep paved limestone ridge cuts can collect occasional storm debris or wet shade after heavy Appalachian rainstorms. Fuel up in Rogersville or Sneedville.",
+      surfaceWarning: "Steep limestone ridge cuts can collect occasional storm debris or wet shade after heavy Appalachian rainstorms. Fuel up in Rogersville or Sneedville.",
       bestSeason: "April – November"
     },
     {
@@ -302,7 +288,7 @@ window.EAST_TN_DATA = {
       index: 6,
       code: "TN-143 / NC-261",
       name: "Roan Mountain, Carvers Gap & Bakersville",
-      tagline: "A 25-mile paved alpine pass climbing 3,100 ft over Carvers Gap and plunging down NC-261's switchbacks into Bakersville.",
+      tagline: "A 25-mile alpine pass climbing 3,100 ft over Carvers Gap and plunging down NC-261's switchbacks into Bakersville.",
       roadClass: "state",
       roadClassLabel: "State Route",
       state: "TN / NC",
@@ -323,7 +309,7 @@ window.EAST_TN_DATA = {
       crowdScore: 2,
       vibe: "High-Elevation Climb",
       insteadOf: "snake",
-      insteadOfNote: "Trades valley mileage for East Tennessee's tallest, most dramatic sustained paved alpine pass.",
+      insteadOfNote: "Trades valley mileage for East Tennessee's tallest, most dramatic sustained alpine pass.",
       center: { lat: 36.1350, lng: -82.1040, zoom: 11 },
       mapPath: [
         [36.1970, -82.0670],
@@ -407,7 +393,7 @@ window.EAST_TN_DATA = {
       index: 8,
       code: "TN-133 / VA-716",
       name: "Shady Valley, Backbone Rock & Damascus",
-      tagline: "A leafy creek-side paved canyon road through a 1901 railroad tunnel blasted in solid stone.",
+      tagline: "A leafy creek-side canyon road through a 1901 railroad tunnel blasted in solid stone.",
       roadClass: "state",
       roadClassLabel: "State Route",
       state: "TN / VA",
@@ -418,7 +404,7 @@ window.EAST_TN_DATA = {
       counties: "Johnson County, TN & Washington County, VA",
       endpoints: "Shady Valley, TN (US-421) → Backbone Rock → VA-716 → Damascus, VA (US-58)",
       distanceMiles: 13.6,
-      loopDistanceNote: "Continuous paved northern connector off US-421 into US-58",
+      loopDistanceNote: "Northern connector off US-421 into US-58",
       driveMinutes: 21,
       elevMinFt: 1960,
       elevMaxFt: 2780,
@@ -458,7 +444,7 @@ window.EAST_TN_DATA = {
       index: 9,
       code: "TN-339",
       name: "Jones Cove Road (Smokies Bypass)",
-      tagline: "Literally signed 'Curvy Road Next 15 Miles'—the locals' paved traffic-free bypass behind Sevierville.",
+      tagline: "Literally signed 'Curvy Road Next 15 Miles'—the locals' traffic-free bypass behind Sevierville.",
       roadClass: "state",
       roadClassLabel: "State Route",
       state: "TN",
@@ -479,7 +465,7 @@ window.EAST_TN_DATA = {
       crowdScore: 2,
       vibe: "Secluded Backroad",
       insteadOf: "dragon",
-      insteadOfNote: "Connects US-411 to US-321 & Foothills Parkway East for a 100% paved Smokies bypass completely dodging Pigeon Forge gridlock.",
+      insteadOfNote: "Connects US-411 to US-321 & Foothills Parkway East for a Smokies bypass completely dodging Pigeon Forge gridlock.",
       center: { lat: 35.8450, lng: -83.3450, zoom: 11 },
       mapPath: [
         [35.8760, -83.4820],
@@ -521,7 +507,7 @@ window.EAST_TN_DATA = {
       counties: "Hamilton & Marion Counties",
       endpoints: "Chattanooga → TN-27 Suck Creek → Powell's Crossroads → Mullins Cove Rd",
       distanceMiles: 38,
-      loopDistanceNote: "Complete paved loop w/ ~16 mi river-gorge shoreline",
+      loopDistanceNote: "Complete loop w/ ~16 mi river-gorge shoreline",
       driveMinutes: 68,
       elevMinFt: 650,
       elevMaxFt: 1850,
@@ -555,7 +541,7 @@ window.EAST_TN_DATA = {
         "Pot Point & Prentice Cooper State Forest bluffs",
         "Raccoon Mountain river bend viewpoints"
       ],
-      surfaceWarning: "Mullins Cove Road runs tight against rock bluffs and water with narrow paved asphalt, zero shoulder, occasional storm-wash debris, and weekend cyclists.",
+      surfaceWarning: "Mullins Cove Road runs tight against rock bluffs and water with narrow asphalt, zero shoulder, occasional storm-wash debris, and weekend cyclists.",
       bestSeason: "Year-round (prime Apr–Nov)"
     },
     {
@@ -619,7 +605,7 @@ window.EAST_TN_DATA = {
       index: 12,
       code: "LOCAL",
       name: "Happy Valley Road (Chilhowee Backdoor)",
-      tagline: "A 100% paved Blount County through-road slipping behind Chilhowee Mountain straight to US-129.",
+      tagline: "A Blount County backroad slipping behind Chilhowee Mountain straight to US-129.",
       roadClass: "local",
       roadClassLabel: "Local / County",
       state: "TN",
@@ -630,7 +616,7 @@ window.EAST_TN_DATA = {
       counties: "Blount County",
       endpoints: "Maryville (Montvale Rd / SR-336) → Happy Valley → Chilhowee (US-129)",
       distanceMiles: 17,
-      loopDistanceNote: "Quiet paved backdoor through-route to US-129",
+      loopDistanceNote: "Quiet backdoor route to US-129",
       driveMinutes: 30,
       elevMinFt: 980,
       elevMaxFt: 1920,
@@ -656,13 +642,13 @@ window.EAST_TN_DATA = {
       destinationQuery: "Chilhowee, TN",
       waypointsQuery: "Happy Valley Rd, Tallassee, TN",
       terrainInsight: "Right between Maryville and Deals Gap in Terrain mode sits a secluded crease behind the ridge of Chilhowee Mountain. That pale valley crease hides Happy Valley Road—unmarked by tourism boards, untouched by tour buses, and directly beside Foothills Parkway.",
-      description: "Follow Montvale Road (SR-336) south from Maryville until the suburban fringe fades into a 100% paved Blount County through-road beneath a cathedral of hardwoods. Once traced by pioneer Joe Cooper linking Cades Cove across the ridge, this tucked-away lane connects Maryville straight to Chilhowee on US-129.",
+      description: "Follow Montvale Road (SR-336) south from Maryville until the suburban fringe fades into a quiet Blount County backroad beneath a cathedral of hardwoods. Once traced by pioneer Joe Cooper linking Cades Cove across the ridge, this tucked-away lane connects Maryville straight to Chilhowee on US-129.",
       pitStops: [
         "Look Rock Observation Tower (Foothills Pkwy detour)",
         "Abrams Creek quiet valley pullouts",
         "Downtown Maryville dining & coffee"
       ],
-      surfaceWarning: "Narrow paved county lane beneath heavy tree canopy—watch carefully for deer at dawn and dusk, rural driveways, and occasional damp leaf patches.",
+      surfaceWarning: "Narrow county lane beneath heavy tree canopy—watch carefully for deer at dawn and dusk, rural driveways, and occasional damp leaf patches.",
       bestSeason: "April – November"
     },
     {
@@ -670,7 +656,7 @@ window.EAST_TN_DATA = {
       index: 13,
       code: "NC-215",
       name: "Beech Gap & Pisgah Sky-Climb",
-      tagline: "A 2,400-foot paved surge up Pinhook Valley to Beech Gap (5,340 ft) on the Blue Ridge Parkway.",
+      tagline: "A 2,400-foot surge up Pinhook Valley to Beech Gap (5,340 ft) on the Blue Ridge Parkway.",
       roadClass: "state",
       roadClassLabel: "State Route",
       state: "NC",
@@ -707,8 +693,8 @@ window.EAST_TN_DATA = {
       originQuery: "Rosman, NC",
       destinationQuery: "Canton, NC",
       waypointsQuery: "Balsam Grove, NC|NC-215 & Blue Ridge Pkwy, Canton, NC",
-      terrainInsight: "Trace NC-215 north of Balsam Grove in Google Maps Terrain mode: the highway threads a razor-thin paved crease directly between Shining Rock and Middle Prong wilderness walls before punching over the Blue Ridge crest at 5,340-ft Beech Gap.",
-      description: "Built on twin historic logging-railroad grades through Pisgah National Forest, NC-215 links Rosman and Canton across Beech Gap with zero commercial sprawl. Expect tight cliff-hugging bends out of Rosman, a single fuel stop in Balsam Grove, roadside waterfalls along the West Fork of the Pigeon River, and a rapid 2,400-foot paved sprint to the Parkway.",
+      terrainInsight: "Trace NC-215 north of Balsam Grove in Google Maps Terrain mode: the highway threads a razor-thin crease directly between Shining Rock and Middle Prong wilderness walls before punching over the Blue Ridge crest at 5,340-ft Beech Gap.",
+      description: "Built on twin historic logging-railroad grades through Pisgah National Forest, NC-215 links Rosman and Canton across Beech Gap with zero commercial sprawl. Expect tight cliff-hugging bends out of Rosman, a single fuel stop in Balsam Grove, roadside waterfalls along the West Fork of the Pigeon River, and a rapid 2,400-foot sprint to the Parkway.",
       pitStops: [
         "Balsam Grove general store & fuel",
         "Beech Gap Blue Ridge Parkway crossing (MP 423.2)",
@@ -722,7 +708,7 @@ window.EAST_TN_DATA = {
       index: 14,
       code: "SR-1310",
       name: "Wayah Road & Nantahala Lake",
-      tagline: "Quiet paved backdoor from Franklin over Wayah Gap (4,070 ft) past mountain water to Nantahala Gorge.",
+      tagline: "Quiet backdoor from Franklin over Wayah Gap (4,070 ft) past mountain water to Nantahala Gorge.",
       roadClass: "local",
       roadClassLabel: "Local / County",
       state: "NC",
@@ -759,13 +745,13 @@ window.EAST_TN_DATA = {
       destinationQuery: "Nantahala Outdoor Center, Bryson City, NC",
       waypointsQuery: "Wayah Gap Picnic Area, Topton, NC|Aquone, NC",
       terrainInsight: "Zoom west of Franklin in Terrain mode: instead of hugging the main US-64 valley, Wayah Road slices straight over 4,070-ft Wayah Gap on the Appalachian Trail, curves cleanly around deep-blue Nantahala Lake, and drops down the river gorge into US-19/74.",
-      description: "Part of the Mountain Waters Scenic Byway, SR-1310 stays 100% paved from end to end while feeling remarkably remote. Climb hardwood ridges out of Franklin to Wayah Gap, sweep along the shoreline of Nantahala Lake at Aquone, and finish beside whitewater rafters at the Nantahala Outdoor Center.",
+      description: "Part of the Mountain Waters Scenic Byway, SR-1310 winds end to end while feeling remarkably remote. Climb hardwood ridges out of Franklin to Wayah Gap, sweep along the shoreline of Nantahala Lake at Aquone, and finish beside whitewater rafters at the Nantahala Outdoor Center.",
       pitStops: [
         "Wayah Gap Picnic Area (Appalachian Trail crossing)",
         "Nantahala Lake shoreline pullouts (Aquone)",
         "Nantahala Outdoor Center (riverfront lunch)"
       ],
-      surfaceWarning: "Stay on 100% paved SR-1310 Wayah Road — skip the separate unpaved Forest Service road branching toward Wayah Bald tower. Watch for shaded damp corners and rafters near US-19.",
+      surfaceWarning: "Stay on SR-1310 Wayah Road — skip the side Forest Service spur branching toward Wayah Bald tower. Watch for shaded damp corners and rafters near US-19.",
       bestSeason: "April – November"
     },
     {
@@ -773,7 +759,7 @@ window.EAST_TN_DATA = {
       index: 15,
       code: "US-58",
       name: "Mount Rogers High-Country Byway",
-      tagline: "Linked paved national-forest curves past Konnarock and Grayson Highlands wild-pony balds.",
+      tagline: "Linked national-forest curves past Konnarock and Grayson Highlands wild-pony balds.",
       roadClass: "federal",
       roadClassLabel: "Federal / US",
       state: "VA",
@@ -794,7 +780,7 @@ window.EAST_TN_DATA = {
       crowdScore: 1,
       vibe: "High-Elevation Climb",
       insteadOf: "snake",
-      insteadOfNote: "Start right in Trail Town USA at the north end of TN-133 / VA-716 and trade Snake weekend crowds for Virginia's highest paved highland highway.",
+      insteadOfNote: "Start right in Trail Town USA at the north end of TN-133 / VA-716 and trade Snake weekend crowds for Virginia's highest highland highway.",
       center: { lat: 36.6450, lng: -81.5550, zoom: 11 },
       mapPath: [
         [36.6330, -81.7840],
@@ -810,13 +796,13 @@ window.EAST_TN_DATA = {
       destinationQuery: "Volney, VA",
       waypointsQuery: "Konnarock, VA|Green Cove, VA",
       terrainInsight: "Look east of Damascus in Terrain mode: US-58 stops behaving like a straight federal route and snakes continuously up Laurel Creek beneath the 5,729-ft Mount Rogers massif before sweeping down to meet VA-16 at Volney.",
-      description: "One of Southwest Virginia's quietest paved masterpieces, US-58 threads right through the Mount Rogers National Recreation Area past Straight Branch Falls, historic Konnarock, Green Cove depot, and the entrance to Grayson Highlands State Park—delivering steady, linked curves with virtually zero commercial traffic.",
+      description: "One of Southwest Virginia's quietest masterpieces, US-58 threads right through the Mount Rogers National Recreation Area past Straight Branch Falls, historic Konnarock, Green Cove depot, and the entrance to Grayson Highlands State Park—delivering steady, linked curves with virtually zero commercial traffic.",
       pitStops: [
         "Damascus trail town coffee & fuel",
         "Straight Branch Falls (roadside cascade)",
         "Grayson Highlands State Park (Massie Gap ponies)"
       ],
-      surfaceWarning: "Stay on 100% paved US-58 — do not branch onto unpaved Whitetop Forest Road 89. Minimal fuel between Damascus and Volney; watch for cyclists and deer near Grayson Highlands.",
+      surfaceWarning: "Stay on US-58 — skip side Whitetop Forest Road 89. Minimal fuel between Damascus and Volney; watch for cyclists and deer near Grayson Highlands.",
       bestSeason: "April – October"
     },
     {
@@ -861,7 +847,7 @@ window.EAST_TN_DATA = {
       destinationQuery: "Appalachia, VA",
       waypointsQuery: "Lynch, KY",
       terrainInsight: "Zoom onto the KY/VA border north of Big Stone Gap in Terrain mode: Black Mountain stands as a sharp dark ridge dividing Cumberland from Appalachia. KY-160 folds tightly back and forth up the flank to crest near 3,644 ft just below Kentucky's 4,145-ft high point.",
-      description: "Roll east from Cumberland through the historic company towns of Benham (Kentucky Coal Mining Museum) and Lynch (Portal 31 mine tour) before the highway points straight up Black Mountain. With tractor-trailers prohibited between Lynch and the Virginia line, both KY-160 and VA-160 offer uninterrupted paved hairpins into Appalachia.",
+      description: "Roll east from Cumberland through the historic company towns of Benham (Kentucky Coal Mining Museum) and Lynch (Portal 31 mine tour) before the highway points straight up Black Mountain. With tractor-trailers prohibited between Lynch and the Virginia line, both KY-160 and VA-160 offer uninterrupted hairpins into Appalachia.",
       pitStops: [
         "Kentucky Coal Mining Museum (Benham)",
         "Portal 31 Underground Mine Tour (Lynch)",
@@ -926,7 +912,7 @@ window.EAST_TN_DATA = {
       index: 18,
       code: "US-276",
       name: "Pisgah Forest & Wagon Road Gap",
-      tagline: "Waterfall-lined paved river climb peaking at 4,535 ft on the Blue Ridge Parkway crest.",
+      tagline: "Waterfall-lined river climb peaking at 4,535 ft on the Blue Ridge Parkway crest.",
       roadClass: "federal",
       roadClassLabel: "Federal / US",
       state: "NC",
@@ -947,7 +933,7 @@ window.EAST_TN_DATA = {
       crowdScore: 3,
       vibe: "River Gorge Sweepers",
       insteadOf: "cherohala",
-      insteadOfNote: "Link US-276 directly with NC-215 Beech Gap via Woodrow for the premier paved Forest Heritage Scenic Byway loop.",
+      insteadOfNote: "Link US-276 directly with NC-215 Beech Gap via Woodrow for the premier Forest Heritage Scenic Byway loop.",
       center: { lat: 35.3750, lng: -82.7600, zoom: 11 },
       mapPath: [
         [35.2330, -82.7340],
@@ -977,7 +963,7 @@ window.EAST_TN_DATA = {
       index: 19,
       code: "TN-107 / NC-226",
       name: "Iron Mountain Gap Border Climb",
-      tagline: "Curvy paved Appalachian Trail crossing climbing 1,800 ft from Unicoi over Iron Mountain Gap into Mitchell County.",
+      tagline: "Curvy Appalachian Trail crossing climbing 1,800 ft from Unicoi over Iron Mountain Gap into Mitchell County.",
       roadClass: "state",
       roadClassLabel: "State Route",
       state: "TN / NC",
@@ -998,7 +984,7 @@ window.EAST_TN_DATA = {
       crowdScore: 1,
       vibe: "High-Elevation Climb",
       insteadOf: "snake",
-      insteadOfNote: "Pair directly with TN-143 Carvers Gap via Bakersville (NC-261) for a quiet 100% paved two-pass TN–NC mountain loop.",
+      insteadOfNote: "Pair directly with TN-143 Carvers Gap via Bakersville (NC-261) for a quiet two-pass TN–NC mountain loop.",
       center: { lat: 36.0850, lng: -82.2250, zoom: 11 },
       mapPath: [
         [36.1920, -82.3450],
@@ -1020,7 +1006,7 @@ window.EAST_TN_DATA = {
         "Red Hill crossroads (NC-197 / NC-226 junction)",
         "Bakersville cafes & fuel (NC-261 Carvers Gap gateway)"
       ],
-      surfaceWarning: "Stay strictly on 100% paved TN-107 / NC-226 — skip dirt John Goodin Rd and gravel FR-230 branching near the crest. Check DriveNC.gov and watch for cyclists and AT hikers crossing the pass.",
+      surfaceWarning: "Stay on TN-107 / NC-226 — skip side John Goodin Rd and FR-230 near the crest. Check DriveNC.gov and watch for cyclists and AT hikers crossing the pass.",
       bestSeason: "April – November"
     },
     {
@@ -1028,7 +1014,7 @@ window.EAST_TN_DATA = {
       index: 20,
       code: "TN-352 / NC-212 / NC-208",
       name: "Devil Fork Gap & Shelton Laurel to Hurricane",
-      tagline: "Ghost-quiet paved border pass west of I-26 Sams Gap descending Shelton Laurel & Big Laurel Creeks all the way to US-25/70 in Hurricane.",
+      tagline: "Ghost-quiet border pass west of I-26 Sams Gap descending Shelton Laurel & Big Laurel Creeks all the way to US-25/70 in Hurricane.",
       roadClass: "state",
       roadClassLabel: "State Route",
       state: "TN / NC",
@@ -1091,7 +1077,7 @@ window.EAST_TN_DATA = {
       counties: "Hamilton County",
       endpoints: "Soddy-Daisy (Dayton Pike) → Mountain Rd → Mowbray Pike → Montlake Rd → Dayton Pike Loop",
       distanceMiles: 10.3,
-      loopDistanceNote: "Full paved loop; connects to Henson Gap & Hotwater Rd atop Mowbray Mtn",
+      loopDistanceNote: "Full loop; connects to Henson Gap & Hotwater Rd atop Mowbray Mtn",
       driveMinutes: 20,
       elevMinFt: 730,
       elevMaxFt: 1880,
@@ -1172,13 +1158,13 @@ window.EAST_TN_DATA = {
       destinationQuery: "Dayton Pike & Depot St, Soddy-Daisy, TN",
       waypointsQuery: "8129 Henson Gap Rd, Dunlap, TN|Mowbray Pike, Soddy-Daisy, TN|Hotwater Rd, Soddy-Daisy, TN",
       terrainInsight: "Zoom across Sequatchie Valley in Terrain mode: this crossing links both opposing plateau walls — sweeping down Cagle Mountain from the TN-8 & TN-111 plateau split into Sequatchie Valley, slashing straight back up the shadowed western brow of Walden's Ridge on Henson Gap Rd, and plunging down Hotwater Rd into Soddy-Daisy.",
-      description: "A full three-escarpment paved crossing starting atop the Cumberland Plateau at the TN-8 & TN-111 split north of Cagle, sweeping down Cagle Mountain past Majestic Waterfall Pulloff into Sequatchie Valley, exiting onto East Valley Rd to climb the steep switchbacks of Henson Gap Rd up Walden's Ridge, and continuing via Poe Rd, Mowbray Pike, and Hotwater Rd to Dayton Pike in Soddy-Daisy. Crosses the Central / Eastern time-zone line along the ridge.",
+      description: "A full three-escarpment crossing starting atop the Cumberland Plateau at the TN-8 & TN-111 split north of Cagle, sweeping down Cagle Mountain past Majestic Waterfall Pulloff into Sequatchie Valley, exiting onto East Valley Rd to climb the steep switchbacks of Henson Gap Rd up Walden's Ridge, and continuing via Poe Rd, Mowbray Pike, and Hotwater Rd to Dayton Pike in Soddy-Daisy. Crosses the Central / Eastern time-zone line along the ridge.",
       pitStops: [
         "Cagle Mountain overlooks & Majestic Waterfall Pulloff (TN-8 / TN-111)",
         "Sequatchie Valley / Henson Gap hang-glider LZ & Dunlap fuel",
         "Mowbray Pike junction (links directly to Montlake Rd loop) & Soddy-Daisy Dayton Pike"
       ],
-      surfaceWarning: "Henson Gap Rd is a narrow, remote paved two-lane with rough patches and steep drop-offs — stay right of center on blind crests, watch for faster highway traffic on the TN-8 / TN-111 Cagle Mountain grade, watch for road cyclists on Hotwater Rd, and note the Central/Eastern time-zone transition.",
+      surfaceWarning: "Henson Gap Rd is a narrow, remote two-lane with rough patches and steep drop-offs — stay right of center on blind crests, watch for faster highway traffic on the TN-8 / TN-111 Cagle Mountain grade, watch for road cyclists on Hotwater Rd, and note the Central/Eastern time-zone transition.",
       bestSeason: "April – November"
     },
     {
@@ -1186,7 +1172,7 @@ window.EAST_TN_DATA = {
       index: 23,
       code: "LOCAL",
       name: "English Mountain Overpass (Alpine Dr)",
-      tagline: "Sevier County's hidden paved summit pass — relentless switchbacks climbing straight over English Mountain into Jones Cove.",
+      tagline: "Sevier County's hidden summit pass — relentless switchbacks climbing straight over English Mountain into Jones Cove.",
       roadClass: "local",
       roadClassLabel: "Local / County",
       state: "TN",
@@ -1222,7 +1208,7 @@ window.EAST_TN_DATA = {
       originQuery: "Chestnut Hill, TN",
       destinationQuery: "Jones Cove, TN",
       waypointsQuery: "Alpine Dr, Sevierville, TN",
-      terrainInsight: "Look east of Sevierville in Terrain mode where 3,629-ft English Mountain rises abruptly above Douglas Lake — Alpine Dr is the sole paved through-road cutting right across the mountain's stacked contour rings down to Wilhite and Jones Cove.",
+      terrainInsight: "Look east of Sevierville in Terrain mode where 3,629-ft English Mountain rises abruptly above Douglas Lake — Alpine Dr is the sole road cutting right across the mountain's stacked contour rings down to Wilhite and Jones Cove.",
       description: "Departing US-411 at Chestnut Hill via Blowing Cave Rd, Alpine Dr climbs 6.3 miles of tight, high-gradient switchbacks across the English Mountain saddle before dropping via Wilhite Rd and Camp Hollow Rd right onto TN-339 in Jones Cove.",
       pitStops: [
         "US-411 Chestnut Hill country store",
@@ -1237,7 +1223,7 @@ window.EAST_TN_DATA = {
       index: 24,
       code: "TN-315 / TN-30",
       name: "Tellico-Reliance Rd & Hiwassee to Lake Ocoee",
-      tagline: "Follow paved Tellico-Reliance Rd (TN-315) from TN-39 straight through Cherokee National Forest into the Hiwassee Gorge and over to Lake Ocoee.",
+      tagline: "Follow Tellico-Reliance Rd (TN-315) from TN-39 straight through Cherokee National Forest into the Hiwassee Gorge and over to Lake Ocoee.",
       roadClass: "state",
       roadClassLabel: "State Route",
       state: "TN",
@@ -1258,7 +1244,7 @@ window.EAST_TN_DATA = {
       crowdScore: 2,
       vibe: "River Gorge Sweepers",
       insteadOf: "dragon",
-      insteadOfNote: "Bypass busy US-411 altogether — link Tellico Plains' TN-39 straight to Lake Ocoee on empty paved TN-315 Tellico-Reliance Rd and TN-30 through Cherokee National Forest.",
+      insteadOfNote: "Bypass busy US-411 altogether — link Tellico Plains' TN-39 straight to Lake Ocoee on empty TN-315 Tellico-Reliance Rd and TN-30 through Cherokee National Forest.",
       center: { lat: 35.2400, lng: -84.5300, zoom: 11 },
       mapPath: [
         [35.3455, -84.3583],
@@ -1275,13 +1261,13 @@ window.EAST_TN_DATA = {
       destinationQuery: "Ocoee Dam No. 1, Benton, TN",
       waypointsQuery: "Reliance, TN",
       terrainInsight: "Southwest of Tellico Plains in Terrain mode, trace TN-315 (Tellico-Reliance Rd) threading the deep green trough between Starr Mountain and the Unicoi foothills straight into the Hiwassee River water gap at Reliance, then follow TN-30 south over forested Chilhowee ridges to Lake Ocoee.",
-      description: "Skipping the flatter cutover to Etowah completely, this Cherokee National Forest state-highway link starts on TN-39 at Jalapa (minutes from Tellico Plains and the Cherohala Skyway) and runs 15 miles south on paved TN-315 (Tellico-Reliance Rd) across the Hiwassee River Bridge into Reliance, then continues 9 miles on TN-30 through Archville to US-64 at Ocoee Dam No. 1.",
+      description: "Skipping the flatter cutover to Etowah completely, this Cherokee National Forest state-highway link starts on TN-39 at Jalapa (minutes from Tellico Plains and the Cherohala Skyway) and runs 15 miles south on TN-315 (Tellico-Reliance Rd) across the Hiwassee River Bridge into Reliance, then continues 9 miles on TN-30 through Archville to US-64 at Ocoee Dam No. 1.",
       pitStops: [
         "Tellico Plains bakeries & fuel (4 mi NE on TN-39 / Cherohala Skyway gateway)",
         "Hiwassee River Bridge & Webb Brothers General Store (Reliance)",
         "Parksville Lake / Ocoee Dam No. 1 overlook (US-64)"
       ],
-      surfaceWarning: "Stay strictly on paved TN-315 and TN-30 — avoid side Cherokee National Forest gravel roads (like Lost Creek / Powerhouse Rd). Watch for summer paddler shuttles near Reliance Bridge and shaded forest curves on TN-315.",
+      surfaceWarning: "Stay on TN-315 and TN-30 — skip side Forest Service roads (like Lost Creek / Powerhouse Rd). Watch for summer paddler shuttles near Reliance Bridge and shaded forest curves on TN-315.",
       bestSeason: "March – November"
     },
     {
@@ -1341,7 +1327,7 @@ window.EAST_TN_DATA = {
       index: 26,
       code: "TN-91",
       name: "Stoney Creek & Cross Mountain",
-      tagline: "Elizabethton's quiet paved climb up Stoney Creek and over 3,520-ft Cross Mountain straight into Shady Valley.",
+      tagline: "Elizabethton's quiet climb up Stoney Creek and over 3,520-ft Cross Mountain straight into Shady Valley.",
       roadClass: "state",
       roadClassLabel: "State Route",
       state: "TN",
@@ -1378,7 +1364,7 @@ window.EAST_TN_DATA = {
       destinationQuery: "Shady Valley, TN",
       waypointsQuery: "TN-91, Elizabethton, TN",
       terrainInsight: "Look northeast of Elizabethton in Terrain mode: TN-91 tracks the narrow valley floor between Holston Mountain and Iron Mountain before coiling sharply over Cross Mountain Gap straight into the high pastoral bowl of Shady Valley.",
-      description: "Running 22.1 continuous paved miles north from US-19E in Elizabethton, TN-91 warms up along rural Stoney Creek before pitching into stacked, rhythmic mountain switchbacks over 3,520-ft Cross Mountain and dropping right to the Shady Valley Country Store (US-421 & TN-133).",
+      description: "Running 22.1 continuous miles north from US-19E in Elizabethton, TN-91 warms up along rural Stoney Creek before pitching into stacked, rhythmic mountain switchbacks over 3,520-ft Cross Mountain and dropping right to the Shady Valley Country Store (US-421 & TN-133).",
       pitStops: [
         "Downtown Elizabethton Covered Bridge & coffee",
         "Cross Mountain Gap pullout (3,520 ft)",
@@ -1392,7 +1378,7 @@ window.EAST_TN_DATA = {
       index: 27,
       code: "TN-63",
       name: "Forge Ridge & Newman's Ridge",
-      tagline: "Tennessee's longest continuous twisty paved ridge runner — 38 uninterrupted miles from Harrogate over Newman's Ridge to Sneedville.",
+      tagline: "Tennessee's longest continuous twisty ridge runner — 38 uninterrupted miles from Harrogate over Newman's Ridge to Sneedville.",
       roadClass: "state",
       roadClassLabel: "State Route",
       state: "TN",
@@ -1413,7 +1399,7 @@ window.EAST_TN_DATA = {
       crowdScore: 1,
       vibe: "Secluded Backroad",
       insteadOf: "back-dragon",
-      insteadOfNote: "Nearly 38 miles of uninterrupted, data-proven paved twisties tucked right below the Virginia line — virtually zero traffic and a direct link into TN-31.",
+      insteadOfNote: "Nearly 38 miles of uninterrupted twisties tucked right below the Virginia line — virtually zero traffic and a direct link into TN-31.",
       center: { lat: 36.5750, lng: -83.4300, zoom: 10 },
       mapPath: [
         [36.5820, -83.6550],
@@ -1429,7 +1415,7 @@ window.EAST_TN_DATA = {
       destinationQuery: "Sneedville, TN",
       waypointsQuery: "Forge Ridge Rd, Harrogate, TN",
       terrainInsight: "Just south of the TN–VA border east of Cumberland Gap in Terrain mode, trace TN-63 (Forge Ridge Rd) snaking nonstop along narrow folded sandstone ridges and Powell/Clinch river hollows all the way over Newman's Ridge into Sneedville.",
-      description: "Stretching nearly 38 continuous paved miles from US-25E near Harrogate across Claiborne and Hancock Counties, TN-63 (Forge Ridge Rd) delivers Tennessee's longest sustained ribbon of rural mountain bends, cresting Newman's Ridge right into Sneedville to meet TN-31 and TN-66.",
+      description: "Stretching nearly 38 continuous miles from US-25E near Harrogate across Claiborne and Hancock Counties, TN-63 (Forge Ridge Rd) delivers Tennessee's longest sustained ribbon of rural mountain bends, cresting Newman's Ridge right into Sneedville to meet TN-31 and TN-66.",
       pitStops: [
         "Harrogate / Cumberland Gap fuel & diners (US-25E)",
         "Mulberry Gap rural crossroads",
@@ -1538,7 +1524,7 @@ window.EAST_TN_DATA = {
       destinationQuery: "Clarkrange, TN",
       waypointsQuery: "TN-52 & TN-85, Alpine, TN|Wilder, TN",
       terrainInsight: "Look west of Jamestown in Terrain mode: TN-52 dives off the Cumberland Plateau into the East Fork Obey River hollow at Alpine, then TN-85 coils relentlessly south and back up nearly 1,000 ft of dark contour wall through Wilder and Davidson to US-127.",
-      description: "Locals whisper about TN-52 between Jamestown and Livingston alongside TN-85 through Wilder — link them together and you get a 47.6-mile paved horseshoe that starts and ends on US-127. Drop fast into Alpine's river valley before climbing TN-85's steep switchbacks through historic Wilder coal country.",
+      description: "Locals whisper about TN-52 between Jamestown and Livingston alongside TN-85 through Wilder — link them together and you get a 47.6-mile horseshoe that starts and ends on US-127. Drop fast into Alpine's river valley before climbing TN-85's steep switchbacks through historic Wilder coal country.",
       pitStops: [
         "Jamestown courthouse square & fuel (US-127)",
         "Historic Alpine / East Fork Obey River valley",
@@ -1591,9 +1577,9 @@ window.EAST_TN_DATA = {
       destinationQuery: "Pikeville, TN",
       waypointsQuery: "TN-285 & TN-30, Spencer, TN|TN-285 & TN-301, Pikeville, TN",
       terrainInsight: "Follow TN-285 southeast from US-70S in Terrain mode: the highway traces Cane Creek Valley until joining TN-30 for an 800-ft climb onto the Cumberland Plateau rim beside Fall Creek Falls State Park, then veers through forested Bledsoe State Forest before plunging off the Sequatchie wall into Pikeville.",
-      description: "An ideal partner to Route #4 (TN-30), this 39.7-mile paved route links White, Van Buren, and Bledsoe Counties without a single gravel stretch. Quiet valley curves climb cleanly up to the Spencer/Fall Creek Falls rim before dipping through Bee Creek and Bledsoe State Forest down into Sequatchie Valley.",
+      description: "An ideal partner to Route #4 (TN-30), this 39.7-mile route links White, Van Buren, and Bledsoe Counties across valley and rim. Quiet valley curves climb cleanly up to the Spencer/Fall Creek Falls rim before dipping through Bee Creek and Bledsoe State Forest down into Sequatchie Valley.",
       pitStops: [
-        "Spencer / Fall Creek Falls State Park paved rim detour",
+        "Spencer / Fall Creek Falls State Park rim detour",
         "Bledsoe State Forest & Bee Creek crossing",
         "Sequatchie Valley diners & fuel (Pikeville)"
       ],
@@ -1643,7 +1629,7 @@ window.EAST_TN_DATA = {
       destinationQuery: "Jonesville, VA",
       waypointsQuery: "Kyles Ford, TN",
       terrainInsight: "Trace straight north out of Rogersville in Terrain mode: TN-70 cuts 90° across the knife-edge spine of Clinch Mountain, crosses the Upper Clinch River at Kyles Ford, and climbs straight up Virginia's Powell Mountain as VA-70 (Trail of the Lonesome Pine) into Jonesville.",
-      description: "Two parallel Appalachian ridges, one forgotten paved border highway. Leaving historic Rogersville, TN-70 stacks hairpin turns over Clinch Mountain, drops into the scenic Clinch River valley at Kyles Ford, and crosses seamlessly into Virginia on VA-70 for another steep limestone climb over Powell Mountain.",
+      description: "Two parallel Appalachian ridges, one forgotten border highway. Leaving historic Rogersville, TN-70 stacks hairpin turns over Clinch Mountain, drops into the scenic Clinch River valley at Kyles Ford, and crosses seamlessly into Virginia on VA-70 for another steep limestone climb over Powell Mountain.",
       pitStops: [
         "Historic Downtown Rogersville square & fuel",
         "Kyles Ford Bridge over the Upper Clinch River",
@@ -1657,7 +1643,7 @@ window.EAST_TN_DATA = {
       index: 32,
       code: "US-321",
       name: "Watauga Lake & Elk River Gorge",
-      tagline: "Sweeping paved lakeside bends around Watauga Lake climbing the rebuilt Elk River gorge into North Carolina's High Country.",
+      tagline: "Sweeping lakeside bends around Watauga Lake climbing the rebuilt Elk River gorge into North Carolina's High Country.",
       roadClass: "federal",
       roadClassLabel: "Federal / US",
       state: "TN / NC",
@@ -1922,7 +1908,7 @@ window.EAST_TN_DATA = {
       lat: 35.3675,
       lng: -82.9905,
       zoom: 13,
-      highlight: "Highest paved pass on the entire 469-mile Blue Ridge Parkway, minutes west of Beech Gap (NC-215).",
+      highlight: "Highest pass on the entire 469-mile Blue Ridge Parkway, minutes west of Beech Gap (NC-215).",
       seasonNote: "Frequent winter ice & cloud fog closures; best May–Oct."
     },
     {
@@ -1938,7 +1924,7 @@ window.EAST_TN_DATA = {
       lng: -82.1103,
       zoom: 13,
       linkedRoadId: "tn-143-roan",
-      highlight: "Highest year-round paved state-line pass touching Tennessee across Roan Mountain's grassy balds.",
+      highlight: "Highest year-round state-line pass touching Tennessee across Roan Mountain's grassy balds.",
       seasonNote: "Peak mid-June rhododendron bloom; avoid below freezing."
     },
     {
@@ -1987,7 +1973,7 @@ window.EAST_TN_DATA = {
       lng: -83.4250,
       zoom: 12,
       routeStops: ["Gatlinburg, TN", "Newfound Gap, NC", "Cherokee, NC"],
-      highlight: "Classic trans-Smokies paved divide crossing the Appalachian Trail between Gatlinburg and Cherokee.",
+      highlight: "Classic trans-Smokies divide crossing the Appalachian Trail between Gatlinburg and Cherokee.",
       seasonNote: "Heavily patrolled NPS corridor; frequent winter snow gates."
     },
     {
@@ -2019,8 +2005,8 @@ window.EAST_TN_DATA = {
       lng: -81.5832,
       zoom: 12,
       routeStops: ["Green Cove, VA", "Elk Garden Trailhead, Troutdale, VA", "Troutdale, VA"],
-      highlight: "Virginia's highest paved through-pass, threading the high saddle between Mount Rogers and Whitetop Mountain off US-58.",
-      seasonNote: "Stay on paved VA-600 / VA-603 — skip gravel Whitetop FR-89; watch for AT hikers and winter ice."
+      highlight: "Virginia's highest mountain pass, threading the high saddle between Mount Rogers and Whitetop Mountain off US-58.",
+      seasonNote: "Stay on VA-600 / VA-603 — skip side Whitetop FR-89; watch for AT hikers and winter ice."
     },
     {
       id: "gap-soco",
@@ -2035,7 +2021,7 @@ window.EAST_TN_DATA = {
       lng: -83.1642,
       zoom: 13,
       routeStops: ["Maggie Valley, NC", "Soco Gap, Maggie Valley, NC", "Cherokee, NC"],
-      highlight: "High paved gateway linking Maggie Valley and Cherokee along the Smokies' eastern flank.",
+      highlight: "High gateway linking Maggie Valley and Cherokee along the Smokies' eastern flank.",
       seasonNote: "Plowed more regularly than BRP, but check frost overnight."
     },
     {
@@ -2051,8 +2037,8 @@ window.EAST_TN_DATA = {
       lng: -82.2330,
       zoom: 12,
       linkedRoadId: "tn-107-iron-mtn",
-      highlight: "Curvy 100% paved AT border crossing between Unicoi, TN and Buladean/Bakersville, NC — pairs straight into Carvers Gap.",
-      seasonNote: "Skip dirt John Goodin Rd / FR-230; check DriveNC.gov."
+      highlight: "Curvy AT border crossing between Unicoi, TN and Buladean/Bakersville, NC — pairs straight into Carvers Gap.",
+      seasonNote: "Skip side John Goodin Rd / FR-230; check DriveNC.gov."
     },
     {
       id: "gap-black-mtn",
@@ -2067,7 +2053,7 @@ window.EAST_TN_DATA = {
       lng: -82.8938,
       zoom: 12,
       linkedRoadId: "ky-160-black-mountain",
-      highlight: "Kentucky's highest paved highway pass, climbing truck-free switchbacks from Lynch just below 4,145-ft Black Mountain.",
+      highlight: "Kentucky's highest highway pass, climbing truck-free switchbacks from Lynch just below 4,145-ft Black Mountain.",
       seasonNote: "Tractor-trailers banned; steep blind hairpins and winter ice above 2,500 ft."
     },
     {
@@ -2083,7 +2069,7 @@ window.EAST_TN_DATA = {
       lng: -83.8292,
       zoom: 13,
       linkedRoadId: "ga-348-hogpen-gap",
-      highlight: "Georgia's highest paved through-pass — steep North Georgia Appalachian Trail crossing with panoramic Blue Ridge overlooks.",
+      highlight: "Georgia's highest mountain pass — steep North Georgia Appalachian Trail crossing with panoramic Blue Ridge overlooks.",
       seasonNote: "Longer riding season (Apr–Nov); watch hikers at crest."
     },
     {
@@ -2099,8 +2085,8 @@ window.EAST_TN_DATA = {
       lng: -82.3834,
       zoom: 12,
       routeStops: ["Erwin, TN", "Indian Grave Gap, Erwin, TN", "Red Hill, NC"],
-      highlight: "Steep paved Rock Creek climb east of Erwin crossing into Poplar and Red Hill (gateway to Unaka Mountain).",
-      seasonNote: "Skip gravel FR-230 to Beauty Spot; check DriveNC.gov for ongoing NC-197 Helene repair zones."
+      highlight: "Steep Rock Creek climb east of Erwin crossing into Poplar and Red Hill (gateway to Unaka Mountain).",
+      seasonNote: "Skip side FR-230 to Beauty Spot; check DriveNC.gov for ongoing NC-197 Helene repair zones."
     },
     {
       id: "gap-spivey",
@@ -2147,7 +2133,7 @@ window.EAST_TN_DATA = {
       lng: -82.6082,
       zoom: 12,
       linkedRoadId: "tn-352-devil-fork",
-      highlight: "Quiet, winding paved border pass linking Flag Pond, TN through Shelton Laurel and NC-208 to Hurricane (US-25/70), NC west of I-26.",
+      highlight: "Quiet, winding border pass linking Flag Pond, TN through Shelton Laurel and NC-208 to Hurricane (US-25/70), NC west of I-26.",
       seasonNote: "Minimal services; watch for AT hikers at state line."
     }
   ],
@@ -2157,7 +2143,7 @@ window.EAST_TN_DATA = {
       key: "dragon",
       label: "Driving the Dragon?",
       benchmarkName: "Tail of the Dragon (US-129)",
-      pitch: "Skip the congested photo-booth line and state-trooper staging zones. These unbranded, 100% paved Federal, State, and Local through-roads — including English Mountain's Alpine Dr and Tellico-Reliance Rd & Hiwassee-to-Ocoee (TN-315 / TN-30) — deliver dense technical geometry or sweeping canyon rhythm without the traffic.",
+      pitch: "Skip the congested photo-booth line and state-trooper staging zones. These unbranded Federal, State, and Local corridors — including English Mountain's Alpine Dr and Tellico-Reliance Rd & Hiwassee-to-Ocoee (TN-315 / TN-30) — deliver dense technical geometry or sweeping canyon rhythm without the traffic.",
       roadIds: ["local-wayah-road", "tn-68-coker", "local-happy-valley", "tn-339-jones-cove", "local-english-mountain", "tn-30-reliance", "us-64-ocoee"]
     },
     {
@@ -2204,7 +2190,7 @@ window.EAST_TN_DATA = {
     {
       id: "loop-high-country",
       title: "High-Country Granite & Gaps",
-      subtitle: "Spivey, Iron Mountain & Carvers Gap paved TN–NC border triangle",
+      subtitle: "Spivey, Iron Mountain & Carvers Gap TN–NC border triangle",
       basecamp: "Erwin / Johnson City",
       diningNote: "Coffee in Erwin before US-19W to Burnsville, refuel in Bakersville between NC-226 and NC-261, and climb home over 5,512-ft Carvers Gap.",
       distanceMiles: 115,
@@ -2316,7 +2302,7 @@ window.EAST_TN_DATA = {
       id: "bypassed-highways",
       title: "Bypassed Pre-Interstate Highways",
       signature: "Wavy yellow two-lane shadowing a straight Interstate",
-      explanation: "When Interstates like I-75 and I-26 blasted straight across mountain ridges, the original paved U.S. highways remained intact right beside them—100% paved, continuous through-roads carrying almost zero commercial traffic (like US-25W beside I-75 and US-19W beside I-26)."
+      explanation: "When Interstates like I-75 and I-26 blasted straight across mountain ridges, the original U.S. highways remained intact right beside them—carrying almost zero commercial traffic (like US-25W beside I-75 and US-19W beside I-26)."
     }
   ],
 
@@ -2423,9 +2409,8 @@ window.EAST_TN_DATA = {
   ],
 
   etiquette: [
-    "Every route curated here is 100% paved and continuous — skip side forest spurs that turn unpaved (like Wayah Bald FR-69 or Whitetop FR-89).",
     "Stay strictly on your side of the double yellow — blind Appalachian ridges leave zero margin for oncoming locals or motorcycles.",
-    "Use clean paved pullouts to let faster locals pass; residents drive these corridors daily to work and school.",
+    "Use clean pullouts to let faster locals pass; residents drive these corridors daily to work and school.",
     "Download offline Google Maps tiles before entering Cherokee, Pisgah, Nantahala, Chattahoochee, or Clinch hollows — cell bars vanish quickly.",
     "Check live state DOT maps before departing: TDOT SmartWay (TN), DriveNC.gov (NC), VA 511 (VA), and GA 511 (GA) for rockfall, winter ice, or Helene repair updates.",
     "Top off fuel in gateway towns (Monteagle, McMinnville, Jamestown, Tellico Plains, Erwin, Rogersville, Sneedville, Dayton, Ducktown, Brevard, Blowing Rock, Franklin, Damascus, Cumberland, Helen) — high mountain corridors rarely carry pumps."
