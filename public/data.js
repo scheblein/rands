@@ -559,56 +559,60 @@ window.EAST_TN_DATA = {
       bestSeason: "Year-round (prime Apr–Nov)"
     },
     {
-      id: "local-w-road",
+      id: "ga-60-us-19-woody-neel",
       index: 11,
-      code: "LOCAL",
-      name: "Old W Road (Signal Mtn Switchbacks)",
-      tagline: "A 125-year-old sandstone engineering marvel stacking literal W-shaped hairpins up Signal Mountain.",
-      roadClass: "local",
-      roadClassLabel: "Local / County",
-      state: "TN",
+      code: "GA-60 / US-19",
+      name: "Suches, Woody Gap & Neel Gap Horseshoe",
+      tagline: "Quiet Toccoa River gorge curves on GA-60 through Suches and 3,164-ft Woody Gap, looping back north up US-19 over Neel Gap.",
+      roadClass: "state",
+      roadClassLabel: "State Route",
+      state: "GA",
       surface: "100% Paved",
       routeType: "Continuous Through-Road",
-      region: "chattanooga-gorge",
-      regionLabel: "Plateau & Gorge",
-      counties: "Hamilton County",
-      endpoints: "Mountain Creek Rd Roundabout → Walden's Ridge Crest (Anderson Pike / US-127)",
-      distanceMiles: 2.6,
-      loopDistanceNote: "Vertical paved connector — 960 ft in 2.6 mi",
-      driveMinutes: 12,
-      elevMinFt: 720,
-      elevMaxFt: 1680,
-      elevGainFt: 960,
+      region: "north-ga",
+      regionLabel: "North Georgia",
+      counties: "Fannin, Union & Lumpkin Counties, GA",
+      endpoints: "Morganton (GA-60) → Toccoa River → Suches → Woody Gap (3,164 ft) → Stonepile Gap (US-19) → Neel Gap (3,125 ft) → Blairsville",
+      distanceMiles: 60.2,
+      loopDistanceNote: "Links TN-68/McCaysville approach via Morganton straight over two North Georgia AT gaps to Blairsville",
+      driveMinutes: 100,
+      elevMinFt: 1580,
+      elevMaxFt: 3164,
+      elevGainFt: 1584,
       curveRating: 5,
-      crowdLevel: "Moderate (Local Commuters)",
-      crowdScore: 4,
-      vibe: "Technical Hairpins",
-      insteadOf: "triangle",
-      insteadOfNote: "Pure low-speed precision geometry right above Chattanooga—never a high-speed run, purely a switchback curiosity.",
-      center: { lat: 35.1255, lng: -85.3245, zoom: 14 },
+      crowdLevel: "Low–Moderate",
+      crowdScore: 3,
+      vibe: "High-Elevation Climb",
+      insteadOf: "cherohala",
+      insteadOfNote: "Pair 28 uncrowded miles of northern GA-60 along the Toccoa River with two classic North Georgia Appalachian Trail passes — Woody Gap and Neel Gap — in one continuous 60-mile horseshoe.",
+      center: { lat: 34.8380, lng: -84.1980, zoom: 10 },
       mapPath: [
-        [35.1210, -85.3180],
-        [35.1240, -85.3210],
-        [35.1235, -85.3248],
-        [35.1268, -85.3228],
-        [35.1262, -85.3268],
-        [35.1292, -85.3252],
-        [35.1310, -85.3310]
+        [34.8782, -84.2463],
+        [34.8380, -84.1980],
+        [34.7750, -84.1420],
+        [34.7250, -84.0820],
+        [34.6890, -84.0221],
+        [34.6779, -84.0002],
+        [34.6275, -83.9549],
+        [34.6800, -83.9160],
+        [34.7348, -83.9180],
+        [34.7950, -83.9260],
+        [34.8759, -83.9583]
       ],
-      elevProfile: [720, 810, 920, 1060, 1180, 1290, 1390, 1490, 1570, 1640, 1680],
-      curvatureZones: [0.40, 0.65, 0.98, 0.99, 0.99, 0.96, 0.92, 0.78, 0.60, 0.45, 0.35],
-      originQuery: "3507 W Rd, Chattanooga, TN",
-      destinationQuery: "Anderson Pike & Taft Hwy, Signal Mountain, TN",
-      waypointsQuery: "4232 W Rd, Signal Mountain, TN",
-      terrainInsight: "At zoom 14 in Google Maps Terrain mode, the eastern escarpment of Signal Mountain shows stacked brown contour bands squeezed tightly together. Old W Road visibly zig-zags back on itself like a bold ink 'W'—proving a road doesn't need federal signage to be iconic.",
-      description: "First carved more than a century ago as the original wagon link atop Signal Mountain, this narrow paved local pass packs three near-180-degree hairpin bends stacked against stone retaining walls connecting Mountain Creek Rd directly to James Blvd (US-127). Treat it as a slow-motion study in sightlines and historic roadbuilding.",
+      elevProfile: [1800, 2240, 1940, 2790, 3164, 1910, 1580, 2460, 3125, 2290, 1890],
+      curvatureZones: [0.45, 0.78, 0.86, 0.88, 0.96, 0.90, 0.62, 0.88, 0.94, 0.84, 0.42],
+      originQuery: "Morganton, GA",
+      destinationQuery: "Blairsville, GA",
+      waypointsQuery: "Woody Gap, Suches, GA|Trahlyta's Grave, Dahlonega, GA",
+      terrainInsight: "Trace the deep horseshoe south of US-76 in Terrain mode: GA-60 hugs the wooded Toccoa River trough out of Morganton into Suches before coiling up to 3,164-ft Woody Gap and dropping to Stonepile Gap, then US-19 / US-129 climbs straight back across the Blue Ridge crest at 3,125-ft Neel Gap beside Blood Mountain.",
+      description: "A 60-mile Chattahoochee National Forest mountain horseshoe uniting two classic Appalachian Trail gaps. From Morganton (just south of TN-68 / McCaysville), GA-60 S follows the quiet Toccoa River valley through Wilscot and Suches, crests Woody Gap (3,164 ft), and drops down banked switchbacks to the Stonepile Gap roundabout (Trahlyta's Grave) before turning north on US-19 / US-129 past Turners Corner, Mountain Crossings at Neel Gap (3,125 ft), and Vogel State Park into Blairsville.",
       pitStops: [
-        "Signal Point Overlook (Tennessee River Gorge)",
-        "Walden's Ridge Park",
-        "Chattanooga North Shore cafes & riverwalk"
+        "Morganton / Lake Blue Ridge coffee & fuel (US-76)",
+        "Woody Gap AT overlook (3,164 ft) & Stonepile Gap roundabout",
+        "Mountain Crossings AT breezeway (Neel Gap, 3,125 ft) & Blairsville square"
       ],
-      surfaceWarning: "RESIDENTIAL & EXTREME HAIRPINS — active commuter route with blind rock walls, steep drops, and cyclists. Strictly a slow, disciplined technical climb, never a speed run.",
-      bestSeason: "Year-round (avoid winter ice)"
+      surfaceWarning: "Northern GA-60 (Morganton to Suches) stays quiet, but southern GA-60 (Woody Gap) and US-19/US-129 over Blood Mountain (Neel Gap) draw heavy Atlanta weekend traffic and road cyclists — launch early morning and watch for AT hikers at both gaps.",
+      bestSeason: "March – November"
     },
     {
       id: "local-happy-valley",
@@ -2115,6 +2119,22 @@ window.EAST_TN_DATA = {
       seasonNote: "Check SmartWay & DriveNC.gov for lower US-19W Helene bridge work."
     },
     {
+      id: "gap-woody",
+      name: "Woody Gap",
+      shortLabel: "Woody Gap 3,164'",
+      elevationFt: 3164,
+      highway: "GA-60",
+      state: "GA",
+      scope: "regional",
+      scopeLabel: "Regional Pass",
+      lat: 34.6779,
+      lng: -84.0002,
+      zoom: 13,
+      linkedRoadId: "ga-60-us-19-woody-neel",
+      highlight: "Classic North Georgia Appalachian Trail crossing on GA-60 above Suches with sweeping Yahoola Valley overlooks and banked switchbacks down to Stonepile Gap.",
+      seasonNote: "Open nearly year-round; watch for AT hikers and autumn weekend motorcycles."
+    },
+    {
       id: "gap-devil-fork",
       name: "Devil Fork Gap",
       shortLabel: "Devil Fork 3,107'",
@@ -2144,8 +2164,8 @@ window.EAST_TN_DATA = {
       key: "triangle",
       label: "Done Devil's Triangle?",
       benchmarkName: "Devil's Triangle (TN-116 / 62 / 330)",
-      pitch: "Already ticked off Brushy Mountain and TN-116's steep coal-ridge bends? Trade the fame for TN-30's four-escarpment trans-plateau run, Monteagle/Pelham/Beersheba Springs (US-41 / TN-50 / TN-56), Upper Cumberland's TN-52 / TN-85, TN-285 Cane Creek & Spencer Rim, Soddy-Daisy's Mountain Rd & Montlake Rd loop, TN-8 / Henson Gap & Hotwater Rd, Knoxville's Big Ridge / Copper Ridge backdoor, twin Clinch crossings, or Chattanooga's sandstone escarpment.",
-      roadIds: ["tn-30-walden", "us-41-tn-50-56-monteagle", "tn-52-85-wilder", "tn-285-spencer-falls", "local-soddy-montlake", "local-henson-hotwater", "tn-61-131-big-ridge", "tn-66-31-clinch", "us-25w-jellico", "local-mullins-cove", "local-w-road"]
+      pitch: "Already ticked off Brushy Mountain and TN-116's steep coal-ridge bends? Trade the fame for TN-30's four-escarpment trans-plateau run, Monteagle/Pelham/Beersheba Springs (US-41 / TN-50 / TN-56), Upper Cumberland's TN-52 / TN-85, TN-285 Cane Creek & Spencer Rim, Soddy-Daisy's Mountain Rd & Montlake Rd loop, TN-8 / Henson Gap & Hotwater Rd, Knoxville's Big Ridge / Copper Ridge backdoor, twin Clinch crossings, or Mullins Cove's Tennessee River Gorge.",
+      roadIds: ["tn-30-walden", "us-41-tn-50-56-monteagle", "tn-52-85-wilder", "tn-285-spencer-falls", "local-soddy-montlake", "local-henson-hotwater", "tn-61-131-big-ridge", "tn-66-31-clinch", "us-25w-jellico", "local-mullins-cove"]
     },
     {
       key: "snake",
@@ -2158,8 +2178,8 @@ window.EAST_TN_DATA = {
       key: "cherohala",
       label: "Ridden Cherohala or Moonshiner 28?",
       benchmarkName: "Cherohala Skyway (TN-165 / NC-143) & Moonshiner 28",
-      pitch: "Love 5,000-foot ridge sweepers and waterfall corridors? Trade busy overlooks for US-221's stone-walled Yonahlossee Trail beneath Linn Cove Viaduct, Pisgah's NC-215 over Beech Gap, US-276 through Wagon Road Gap, or Georgia's steep climb over Hogpen Gap.",
-      roadIds: ["us-221-yonahlossee", "nc-215-beech-gap", "us-276-wagon-road-gap", "ga-348-hogpen-gap", "tn-143-roan"]
+      pitch: "Love 5,000-foot ridge sweepers and waterfall corridors? Trade busy overlooks for US-221's stone-walled Yonahlossee Trail beneath Linn Cove Viaduct, Pisgah's NC-215 over Beech Gap, US-276 through Wagon Road Gap, or Georgia's steep climbs over Hogpen Gap (GA-348) and the GA-60 / US-19 Woody & Neel Gap horseshoe.",
+      roadIds: ["us-221-yonahlossee", "nc-215-beech-gap", "us-276-wagon-road-gap", "ga-348-hogpen-gap", "ga-60-us-19-woody-neel", "tn-143-roan"]
     },
     {
       key: "back-dragon",
@@ -2193,23 +2213,23 @@ window.EAST_TN_DATA = {
     },
     {
       id: "loop-cherokee-gold",
-      title: "Cherokee Gold, Ocoee & Hogpen Run",
-      subtitle: "Gold-rush bends, whitewater gorge sweepers & North GA's steep AT gap",
+      title: "Cherokee Gold, Ocoee & North GA Gaps",
+      subtitle: "Gold-rush bends, Ocoee whitewater gorge, Woody & Neel Gaps & Hogpen",
       basecamp: "Tellico Plains / Helen, GA",
-      diningNote: "Stock up at Tellico Grains Bakery and refuel in Ducktown before crossing south into Helen, GA.",
-      distanceMiles: 115,
-      driveHours: "3.5 hrs",
-      roadIds: ["tn-68-coker", "us-64-ocoee", "ga-348-hogpen-gap"]
+      diningNote: "Stock up at Tellico Grains Bakery, follow TN-68 across the border into GA-60 through Suches and over Woody & Neel Gaps, and finish across Hogpen Gap into Helen, GA.",
+      distanceMiles: 165,
+      driveHours: "4.5 hrs",
+      roadIds: ["tn-68-coker", "us-64-ocoee", "ga-60-us-19-woody-neel", "ga-348-hogpen-gap"]
     },
     {
       id: "loop-cumberland-gorge",
       title: "Cumberland Escarpment & Gorge Run",
-      subtitle: "Four-escarpment trans-plateau TN-30, sandstone W-switchbacks & river-gorge loop",
+      subtitle: "Four-escarpment trans-plateau TN-30 & Tennessee River Gorge backroad",
       basecamp: "Chattanooga / Dayton",
       diningNote: "Fuel up in Dayton near the Rhea County Courthouse; grab mid-loop lunch at SueBob's Diner in Powell's Crossroads.",
-      distanceMiles: 110,
-      driveHours: "3.5 hrs",
-      roadIds: ["tn-30-walden", "local-mullins-cove", "local-w-road"]
+      distanceMiles: 96,
+      driveHours: "3 hrs",
+      roadIds: ["tn-30-walden", "local-mullins-cove"]
     },
     {
       id: "loop-pisgah-gaps",
@@ -2236,10 +2256,10 @@ window.EAST_TN_DATA = {
       title: "Walden's Ridge Brow-Hopper",
       subtitle: "Soddy-Daisy local switchbacks, Mowbray Mountain & Sequatchie backdoor",
       basecamp: "Soddy-Daisy / Chattanooga",
-      diningNote: "Grab coffee or a burger on Dayton Pike in Soddy-Daisy, loop Mountain Rd → Mowbray Pike → Montlake Rd, cross Hotwater Rd & Henson Gap up to TN-8 / TN-111 atop Cagle Mountain, and cap the run on Signal Mountain's Old W Road.",
-      distanceMiles: 66,
-      driveHours: "2.5 hrs",
-      roadIds: ["local-soddy-montlake", "local-henson-hotwater", "local-w-road"]
+      diningNote: "Grab coffee or a burger on Dayton Pike in Soddy-Daisy, loop Mountain Rd → Mowbray Pike → Montlake Rd, and cross Hotwater Rd & Henson Gap up to TN-8 / TN-111 atop Cagle Mountain.",
+      distanceMiles: 45,
+      driveHours: "1.5 hrs",
+      roadIds: ["local-soddy-montlake", "local-henson-hotwater"]
     },
     {
       id: "loop-knox-clinch-ridges",
@@ -2278,7 +2298,7 @@ window.EAST_TN_DATA = {
       id: "stacked-escarpment",
       title: "Stacked Escarpment Bands",
       signature: "Dark, tightly pinched relief shading",
-      explanation: "Where green valley flats suddenly turn brown with tightly stacked elevation bands, engineers run out of straight room. Look for thin lines doubling back inside those shaded walls—classic examples: Old W Road, TN-30, KY-160 Black Mountain, and GA-348 Hogpen Gap."
+      explanation: "Where green valley flats suddenly turn brown with tightly stacked elevation bands, engineers run out of straight room. Look for thin lines doubling back inside those shaded walls—classic examples: Montlake Rd, TN-30, KY-160 Black Mountain, and GA-348 Hogpen Gap."
     },
     {
       id: "river-water-gaps",
@@ -2371,7 +2391,7 @@ window.EAST_TN_DATA = {
       lat: 34.7600,
       lng: -83.9200,
       zoom: 11,
-      tip: "Trace GA-348 Hogpen Gap, GA-180 Wolf Pen Gap & US-129 Neels Gap."
+      tip: "Trace GA-60 through Suches & Woody Gap, US-19 Neel Gap, GA-348 Hogpen Gap & GA-180 Wolf Pen Gap."
     }
   ],
 

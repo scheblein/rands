@@ -522,7 +522,7 @@
         "bench-diamondback": { dx: 10, dy: 4, anchor: "start" },
         "bench-devils-whip": { dx: 10, dy: 5, anchor: "start" },
         "bench-moonshiner": { dx: 6, dy: -12, anchor: "middle" },
-        "bench-six-gap": { dx: -10, dy: 4, anchor: "end" }
+        "bench-six-gap": { dx: -10, dy: 6, anchor: "end" }
       };
       DATA.benchmarks.forEach((b) => {
         benchG.appendChild(el("path", {
@@ -563,7 +563,6 @@
     // Road Corridors & Interactive Markers
     const pinNudge = {
       "local-mullins-cove": [-8, 4],
-      "local-w-road": [6, -2],
       "nc-215-beech-gap": [-8, 6],
       "us-276-wagon-road-gap": [10, -4],
       "tn-143-roan": [8, -4],
@@ -675,6 +674,7 @@
         "gap-hogpen": { dx: 14, dy: -6, anchor: "start" },
         "gap-indian-grave": { dx: -18, dy: -10, anchor: "end" },
         "gap-spivey": { dx: 12, dy: 25, anchor: "start" },
+        "gap-woody": { dx: -16, dy: 20, anchor: "end" },
         "gap-devil-fork": { dx: -16, dy: -14, anchor: "end" }
       };
       DATA.highGaps.forEach((g) => {
