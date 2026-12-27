@@ -12,10 +12,10 @@ Configured for **Cloudflare Workers Static Assets** via `wrangler.jsonc` (servin
 
 ## What's Inside
 
-- **Interactive 5-State Topographic Atlas (`TN · NC · VA · KY · GA`)** — Projected SVG map with toggleable **Terrain Relief** contours, 9 **Famous Benchmarks** comparison overlays (`Tail of the Dragon`, `Devil's Triangle`, `The Snake`, `Cherohala Skyway`, `Back of the Dragon`, `The Rattler`, `The Diamondback`, `Moonshiner 28`, `Six Gap / Suches Loop`), and 14 **High-Elevation Paved Gaps** (`▲` markers).
+- **Interactive 5-State Topographic Atlas (`TN · NC · VA · KY · GA`)** — Projected SVG map with toggleable **Terrain Relief** contours, 10 **Famous Benchmarks** comparison overlays (`Tail of the Dragon`, `Devil's Triangle`, `The Snake`, `Cherohala Skyway`, `Back of the Dragon`, `The Rattler`, `The Diamondback`, `The Devil's Whip` [`NC-80`], `Moonshiner 28`, `Six Gap / Suches Loop`), and 14 **High-Elevation Paved Gaps** (`▲` markers).
 - **20 Verified Unbranded Corridors**:
   - **Federal / U.S. (5):** `US-19W` (Spivey Mountain, TN/NC), `US-64` (Ocoee River Gorge, TN), `US-25W` (Old Jellico Mountain, TN), `US-58` (Mount Rogers High-Country Byway, VA), `US-276` (Pisgah Forest & Wagon Road Gap, NC)
-  - **State Route (11):** `TN-30` (Walden's Ridge & Dry Fork Gulf), `TN-66 / TN-31` (Clinch Mountain Double-Crossing), `TN-143` (Roan Mountain to Carvers Gap, TN/NC), `TN-68` (Coker Creek), `TN-133` (Backbone Rock, TN/VA), `TN-339` (Jones Cove Road), `NC-215` (Beech Gap, NC), `KY-160 / VA-160` (Black Mountain Crest Crossing, KY/VA), `GA-348` (Richard B. Russell Hwy & Hogpen Gap, GA), `TN-107 / NC-226` (Iron Mountain Gap Border Climb, TN/NC), `TN-352 / NC-212` (Devil Fork Gap & Shelton Laurel, TN/NC)
+  - **State Route (11):** `TN-30` (Walden's Ridge & Dry Fork Gulf), `TN-66 / TN-31` (Clinch Mountain Double-Crossing), `TN-143 / NC-261` (Roan Mountain, Carvers Gap & Bakersville, TN/NC), `TN-68` (Coker Creek), `TN-133` (Backbone Rock, TN/VA), `TN-339` (Jones Cove Road), `NC-215` (Beech Gap, NC), `KY-160 / VA-160` (Black Mountain Crest Crossing, KY/VA), `GA-348` (Richard B. Russell Hwy & Hogpen Gap, GA), `TN-107 / NC-226` (Iron Mountain Gap Border Climb, TN/NC), `TN-352 / NC-212` (Devil Fork Gap & Shelton Laurel, TN/NC)
   - **Local / County (4):** `Mullins Cove & Suck Creek Gorge` (TN), `Old W Road` (Signal Mountain, TN), `Happy Valley Road` (Blount County, TN), `SR-1310 Wayah Road` (Nantahala Lake, NC)
 - **14 Filterable High-Elevation Paved Through-Gaps (`All Passes` / `TN Border Passes` / `Regional High Passes`)** — Covering every one of the 5 states' highest paved through-passes, with both Beech Gaps explicitly distinguished and a guardrail callout noting excluded 5-state dead-end/gravel high-point spurs (*Mount Mitchell `NC-128`*, *Kuwohi Rd*, *Whitetop `FR-89` [gravel]*, *Brasstown Bald `GA-180 Spur`*, *Black Mountain Ridge Rd*):
   - **7 TN–NC Border Passes:** `Carvers Gap` (5,512 ft), `Cherohala State Line (Beech Gap / Santeetlah)` (4,490 → 5,390 ft), `Newfound Gap` (5,046 ft), `Iron Mountain Gap` (3,723 ft), `Indian Grave Gap` (3,350 ft), `Spivey Gap` (3,261 ft), `Devil Fork Gap` (3,107 ft)
@@ -29,7 +29,7 @@ Configured for **Cloudflare Workers Static Assets** via `wrangler.jsonc` (servin
 - `wrangler.jsonc` — Cloudflare Workers Static Assets config (`assets.directory: "./public"`)
 - `public/index.html` — Semantic page layout, High-Elevation Gaps section with filter bar & guardrail callout, and inline SVG favicon
 - `public/styles.css` — Responsive design system and `@media print` roadbook styles
-- `public/data.js` — 5-state route metadata (20 routes), 9 benchmarks, 14 high-elevation gaps, 6 loops, and 9 scouting sectors
+- `public/data.js` — 5-state route metadata (20 routes), 10 benchmarks, 14 high-elevation gaps, 6 loops, and 9 scouting sectors
 - `public/app.js` — Interactive SVG atlas, canvas telemetry charts, filtering/sorting, and Trip Builder logic
 - `public/assets/hero-ridge.png` — Editorial Appalachian ridge road hero artwork
 

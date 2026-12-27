@@ -296,9 +296,9 @@ window.EAST_TN_DATA = {
     {
       id: "tn-143-roan",
       index: 6,
-      code: "TN-143",
-      name: "Roan Mountain to Carvers Gap",
-      tagline: "A 3,100-foot paved alpine ascent through spruce-fir forest linking directly to NC-261.",
+      code: "TN-143 / NC-261",
+      name: "Roan Mountain, Carvers Gap & Bakersville",
+      tagline: "A 25-mile paved alpine pass climbing 3,100 ft over Carvers Gap and plunging down NC-261's switchbacks into Bakersville.",
       roadClass: "state",
       roadClassLabel: "State Route",
       state: "TN / NC",
@@ -306,42 +306,44 @@ window.EAST_TN_DATA = {
       routeType: "Continuous Through-Road",
       region: "upper-east",
       regionLabel: "Upper East TN",
-      counties: "Carter County",
-      endpoints: "Roan Mountain (US-19E) → Carvers Gap (5,512 ft) → NC-261 to Bakersville",
-      distanceMiles: 12.2,
-      loopDistanceNote: "Continues seamlessly paved on NC-261 to Bakersville",
-      driveMinutes: 22,
+      counties: "Carter County, TN & Mitchell County, NC",
+      endpoints: "Roan Mountain, TN (US-19E) → Carvers Gap (5,512 ft) → NC-261 → Bakersville, NC",
+      distanceMiles: 25.4,
+      loopDistanceNote: "Pairs directly with TN-107 / NC-226 in Bakersville",
+      driveMinutes: 44,
       elevMinFt: 2410,
       elevMaxFt: 5512,
-      elevGainFt: 3100,
-      curveRating: 4,
+      elevGainFt: 3102,
+      curveRating: 5,
       crowdLevel: "Low",
       crowdScore: 2,
       vibe: "High-Elevation Climb",
       insteadOf: "snake",
       insteadOfNote: "Trades valley mileage for East Tennessee's tallest, most dramatic sustained paved alpine pass.",
-      center: { lat: 36.1350, lng: -82.1040, zoom: 12 },
+      center: { lat: 36.1350, lng: -82.1040, zoom: 11 },
       mapPath: [
         [36.1970, -82.0670],
         [36.1760, -82.0760],
         [36.1560, -82.0910],
-        [36.1400, -82.0990],
         [36.1220, -82.1060],
-        [36.1062, -82.1105]
+        [36.1062, -82.1105],
+        [36.0740, -82.1190],
+        [36.0460, -82.1420],
+        [36.0170, -82.1590]
       ],
-      elevProfile: [2410, 2600, 2890, 3260, 3690, 4120, 4480, 4830, 5140, 5380, 5512],
-      curvatureZones: [0.32, 0.44, 0.58, 0.72, 0.79, 0.85, 0.88, 0.84, 0.80, 0.76, 0.62],
+      elevProfile: [2410, 2760, 3260, 4120, 4920, 5512, 4680, 3890, 3140, 2690, 2470],
+      curvatureZones: [0.35, 0.56, 0.78, 0.88, 0.86, 0.80, 0.92, 0.90, 0.82, 0.68, 0.45],
       originQuery: "Roan Mountain, TN",
-      destinationQuery: "Carvers Gap, TN",
-      waypointsQuery: "",
-      terrainInsight: "Look at the elevation numbers in Terrain mode: contour spacing collapses vertically toward the bright high-elevation saddle at Carvers Gap (5,512 ft). Three distinct switchback clusters eat up more than 3,100 vertical feet inside 12.2 miles before rolling straight down paved NC-261.",
-      description: "Leaving the quiet valley town of Roan Mountain, this Cherokee National Forest state scenic parkway slices through Roan Mountain State Park before tightening into rhythmic uphill sweepers beneath dark spruce-fir trees. Cresting at Carvers Gap reveals sweeping open balds, cool mountain air, and seamless pavement into North Carolina.",
+      destinationQuery: "Bakersville, NC",
+      waypointsQuery: "Carvers Gap, TN",
+      terrainInsight: "Look at the elevation bands straddling the state line in Terrain mode: contour spacing collapses vertically up TN-143 toward the bright 5,512-ft saddle at Carvers Gap, then stacks tightly again as NC-261 drops 3,040 ft down Roan Creek into Bakersville.",
+      description: "Leaving the quiet valley town of Roan Mountain, TN-143 climbs through spruce-fir forest to the open grassy balds of 5,512-ft Carvers Gap, then crosses seamlessly onto NC-261 for 12.8 miles of flowing, tightly banked switchbacks descending to Bakersville — where you can loop straight back over Iron Mountain Gap on NC-226 / TN-107.",
       pitStops: [
         "Roan Mountain State Park cabins & picnic area",
-        "Appalachian Trail grassy balds at Carvers Gap",
-        "Rhododendron Gardens (peak bloom mid-June)"
+        "Appalachian Trail grassy balds at Carvers Gap (5,512 ft)",
+        "Downtown Bakersville cafes & fuel (NC-226 junction)"
       ],
-      surfaceWarning: "Expect temperatures 15–20°F cooler at the 5,512-ft summit, sudden cloud fog, and possible snow or black ice from October through April. Verify post-storm repairs via TDOT SmartWay.",
+      surfaceWarning: "Expect temperatures 15–20°F cooler at the 5,512-ft summit, sudden cloud fog, and possible snow or black ice from October through April. Check TDOT SmartWay and DriveNC.gov before departing.",
       bestSeason: "June – October"
     },
     {
@@ -1171,6 +1173,20 @@ window.EAST_TN_DATA = {
       ]
     },
     {
+      id: "bench-devils-whip",
+      code: "NC-80",
+      state: "NC",
+      name: "The Devil's Whip",
+      stats: "13 mi · 160+ curves · Pleasant Gardens to Buck Creek Gap (check DriveNC for Helene repairs)",
+      center: { lat: 35.7380, lng: -82.1480 },
+      mapPath: [
+        [35.6750, -82.0900],
+        [35.7180, -82.1320],
+        [35.7520, -82.1620],
+        [35.7800, -82.1780]
+      ]
+    },
+    {
       id: "bench-moonshiner",
       code: "NC-28",
       state: "NC",
@@ -1463,7 +1479,7 @@ window.EAST_TN_DATA = {
       key: "back-dragon",
       label: "Ticked Off Back of the Dragon or The Rattler?",
       benchmarkName: "Back of the Dragon (VA-16) & The Rattler (NC-209)",
-      pitch: "Once you've conquered VA-16 and NC-209, push deeper into truck-free Black Mountain switchbacks on KY-160 / VA-160, Devil Fork Gap (TN-352 / NC-212), Iron Mountain Gap (TN-107 / NC-226), or US-58 through Grayson Highlands.",
+      pitch: "Once you've conquered VA-16, NC-209, The Diamondback (NC-226A), or The Devil's Whip (NC-80), push deeper into truck-free Black Mountain switchbacks on KY-160 / VA-160, Devil Fork Gap (TN-352 / NC-212), Iron Mountain Gap (TN-107 / NC-226), or US-58 through Grayson Highlands.",
       roadIds: ["ky-160-black-mountain", "tn-352-devil-fork", "tn-107-iron-mtn", "us-58-mount-rogers", "tn-66-31-clinch"]
     }
   ],
@@ -1485,7 +1501,7 @@ window.EAST_TN_DATA = {
       subtitle: "Spivey, Iron Mountain & Carvers Gap paved TN–NC border triangle",
       basecamp: "Erwin / Johnson City",
       diningNote: "Coffee in Erwin before US-19W, refuel in Bakersville after NC-226, and climb home over 5,512-ft Carvers Gap.",
-      distanceMiles: 95,
+      distanceMiles: 100,
       driveHours: "3 hrs",
       roadIds: ["us-19w-spivey", "tn-107-iron-mtn", "tn-143-roan"]
     },
@@ -1644,7 +1660,7 @@ window.EAST_TN_DATA = {
       season: "Summer",
       months: "Jun – Aug",
       highlight: "5,000–6,000 ft ridge relief",
-      notes: "Mid-June rhododendron bloom crests atop TN-143 Carvers Gap, while NC-215 Beech Gap and Richland Balsam run 15–20°F cooler than valley towns. Hit Ocoee US-64 early to beat rafting shuttles."
+      notes: "Mid-June rhododendron bloom crests atop TN-143 / NC-261 Carvers Gap, while NC-215 Beech Gap and Richland Balsam run 15–20°F cooler than valley towns. Hit Ocoee US-64 early to beat rafting shuttles."
     },
     {
       season: "Autumn",

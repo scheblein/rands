@@ -470,7 +470,7 @@
     });
     svg.appendChild(cityG);
 
-    // Optional Famous Branded Benchmarks Layer (9 regional classics)
+    // Optional Famous Branded Benchmarks Layer (10 regional classics)
     const legendBench = document.getElementById("legend-benchmark");
     legendBench.hidden = !state.showBenchmarks;
     if (state.showBenchmarks) {
@@ -483,6 +483,7 @@
         "bench-back-dragon": { dx: 0, dy: -11, anchor: "middle" },
         "bench-rattler": { dx: 10, dy: 4, anchor: "start" },
         "bench-diamondback": { dx: 10, dy: 4, anchor: "start" },
+        "bench-devils-whip": { dx: 10, dy: 5, anchor: "start" },
         "bench-moonshiner": { dx: 6, dy: -12, anchor: "middle" },
         "bench-six-gap": { dx: -10, dy: 4, anchor: "end" }
       };
