@@ -27,6 +27,7 @@
     showTerrain: true,
     showBenchmarks: false,
     showGaps: false,
+    gapScope: "all",
     atlasClass: "all",
     activeMatcher: "dragon",
     search: "",
@@ -526,7 +527,11 @@
       "local-mullins-cove": [-8, 4],
       "local-w-road": [8, -6],
       "nc-215-beech-gap": [-8, 6],
-      "us-276-wagon-road-gap": [10, -4]
+      "us-276-wagon-road-gap": [10, -4],
+      "tn-143-roan": [8, -4],
+      "tn-107-iron-mtn": [0, 8],
+      "tn-352-devil-fork": [0, 4],
+      "us-58-mount-rogers": [-10, 8]
     };
     const routesG = el("g", { id: "routes-layer" });
     DATA.roads.forEach((r) => {
@@ -610,31 +615,38 @@
       const gapsG = el("g", { id: "gaps-layer" });
       const gapOffsets = {
         "gap-richland": { dx: 0, dy: 54, anchor: "middle" },
-        "gap-carvers": { dx: 14, dy: 4, anchor: "start" },
+        "gap-carvers": { dx: 24, dy: 4, anchor: "start" },
         "gap-santeetlah": { dx: -12, dy: 10, anchor: "end" },
         "gap-beech": { dx: 0, dy: 24, anchor: "middle" },
         "gap-newfound": { dx: 0, dy: -12, anchor: "middle" },
         "gap-wagon-road": { dx: 29, dy: -6, anchor: "start" },
+        "gap-elk-garden": { dx: 16, dy: -8, anchor: "start" },
         "gap-soco": { dx: -10, dy: -2, anchor: "end" },
-        "gap-hogpen": { dx: 14, dy: -6, anchor: "start" }
+        "gap-iron-mtn": { dx: 26, dy: -24, anchor: "start" },
+        "gap-black-mtn": { dx: -16, dy: 8, anchor: "end" },
+        "gap-hogpen": { dx: 14, dy: -6, anchor: "start" },
+        "gap-indian-grave": { dx: -18, dy: -7, anchor: "end" },
+        "gap-spivey": { dx: 12, dy: 25, anchor: "start" },
+        "gap-devil-fork": { dx: -18, dy: -7, anchor: "end" }
       };
       DATA.highGaps.forEach((g) => {
         const [gx, gy] = project(g.lat, g.lng);
         const tri = `${gx},${gy - 8.5} ${gx - 7.5},${gy + 5.5} ${gx + 7.5},${gy + 5.5}`;
         const gNode = el("g", {
-          class: g.linkedRoadId ? "map-marker" : "",
+          class: g.linkedRoadId ? "map-marker map-gap-marker" : "",
           "data-gap-id": g.id,
           role: g.linkedRoadId ? "button" : "img",
           tabindex: g.linkedRoadId ? "0" : "-1",
           "aria-label": `${g.name} (${g.elevationFt.toLocaleString()} ft)${g.linkedRoadId ? " — click to inspect corridor" : ""}`
         });
         const off = gapOffsets[g.id] || { dx: 0, dy: -10, anchor: "middle" };
-        if (Math.abs(off.dx) > 22) {
+        if (Math.hypot(off.dx, off.dy) > 20) {
+          const x1 = gx + (off.dx > 0 ? 5 : off.dx < 0 ? -5 : 0);
+          const y1 = gy + (off.dy > 12 ? 5 : off.dy < -12 ? -6 : 0);
+          const x2 = gx + off.dx + (off.anchor === "start" ? -3 : off.anchor === "end" ? 3 : 0);
+          const y2 = gy + off.dy + (off.dy > 12 ? -9 : off.dy < -12 ? 3 : -3);
           gNode.appendChild(el("line", {
-            x1: gx + 5,
-            y1: gy,
-            x2: gx + off.dx - 3,
-            y2: gy + off.dy - 3,
+            x1, y1, x2, y2,
             stroke: "#9A5A1A",
             "stroke-width": "0.8",
             "stroke-dasharray": "2 2",
@@ -657,7 +669,7 @@
           "text-anchor": off.anchor,
           style: "paint-order: stroke; stroke: rgba(252,251,248,0.92); stroke-width: 3px;"
         });
-        lbl.textContent = `${g.name.split(" /")[0]} ${g.elevationFt.toLocaleString()}'`;
+        lbl.textContent = g.shortLabel || `${g.name.split(" /")[0]} ${g.elevationFt.toLocaleString()}'`;
         gNode.appendChild(lbl);
         if (g.linkedRoadId) {
           gNode.style.cursor = "pointer";
@@ -956,7 +968,11 @@
     const grid = document.getElementById("gaps-grid");
     if (!grid || !Array.isArray(DATA.highGaps)) return;
 
-    grid.innerHTML = DATA.highGaps
+    const list = state.gapScope === "all"
+      ? DATA.highGaps
+      : DATA.highGaps.filter((g) => g.scope === state.gapScope);
+
+    grid.innerHTML = list
       .map((g) => {
         const linkedRoad = g.linkedRoadId ? getRoad(g.linkedRoadId) : null;
         const terrainUrl = linkedRoad
@@ -965,13 +981,15 @@
           ? buildStopsTerrainUrl(g.routeStops)
           : buildTerrainUrl(g.lat, g.lng, g.zoom);
         const ctaLabel = linkedRoad || g.routeStops ? "Route Terrain ↗" : "Terrain View ↗";
+        const elevLabel = g.elevDisplay || `${g.elevationFt.toLocaleString()} ft`;
 
         return `
           <article class="gap-card">
             <div class="gap-card-top">
-              <span class="gap-elev">▲ ${g.elevationFt.toLocaleString()} ft</span>
+              <span class="gap-elev">▲ ${escapeHtml(elevLabel)}</span>
               <span class="state-pill">${escapeHtml(g.state)}</span>
             </div>
+            <span class="gap-scope-tag ${g.scope === "tn-border" ? "is-border" : "is-regional"}">${escapeHtml(g.scopeLabel || "Regional Pass")}</span>
             <h3>${escapeHtml(g.name)}</h3>
             <p class="gap-highway">${escapeHtml(g.highway)}</p>
             <p class="gap-desc">${escapeHtml(g.highlight)}</p>
@@ -1335,6 +1353,19 @@
           p.classList.toggle("active", p === pill);
         });
         renderAtlas();
+      });
+    });
+
+    // High-Elevation Gaps scope filter pills
+    document.querySelectorAll("[data-gap-scope]").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        state.gapScope = pill.getAttribute("data-gap-scope");
+        document.querySelectorAll("[data-gap-scope]").forEach((p) => {
+          const active = p === pill;
+          p.classList.toggle("active", active);
+          p.setAttribute("aria-pressed", String(active));
+        });
+        renderHighGaps();
       });
     });
 
