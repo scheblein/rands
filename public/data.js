@@ -192,8 +192,8 @@ window.EAST_TN_DATA = {
       id: "tn-30-walden",
       index: 4,
       code: "TN-30",
-      name: "Walden's Ridge & Dry Fork Gulf",
-      tagline: "Three back-to-back paved escarpment climbs across Walden's Ridge, Sequatchie Valley, and Dry Fork Gulf.",
+      name: "Walden's Ridge, Dry Fork Gulf & Spencer Mountain",
+      tagline: "Four back-to-back paved escarpment walls from Dayton to US-70S — Walden's Ridge, Mount Crest, Dry Fork Gulf, and the 900-ft Spencer Mountain drop.",
       roadClass: "state",
       roadClassLabel: "State Route",
       state: "TN",
@@ -201,11 +201,11 @@ window.EAST_TN_DATA = {
       routeType: "Continuous Through-Road",
       region: "chattanooga-gorge",
       regionLabel: "Plateau & Gorge",
-      counties: "Rhea, Bledsoe & Van Buren Counties",
-      endpoints: "Dayton (US-27) → Pikeville (US-127) → Spencer (TN-111)",
-      distanceMiles: 42,
-      loopDistanceNote: "Extends 90 mi paved from Athens to McMinnville",
-      driveMinutes: 68,
+      counties: "Rhea, Bledsoe, Van Buren & Warren Counties",
+      endpoints: "Dayton (US-27) → Pikeville (US-127) → Spencer (TN-111) → Spencer Mtn → US-70S (McMinnville)",
+      distanceMiles: 57.6,
+      loopDistanceNote: "Ends right at TN-30's official western terminus (US-70S), 4 mi east of McMinnville & Route #28",
+      driveMinutes: 82,
       elevMinFt: 686,
       elevMaxFt: 1999,
       elevGainFt: 1313,
@@ -214,8 +214,8 @@ window.EAST_TN_DATA = {
       crowdScore: 2,
       vibe: "Technical Hairpins",
       insteadOf: "triangle",
-      insteadOfNote: "Replaces one crowded loop with three continuous paved plateau climbs linking US-27, US-127, and TN-111.",
-      center: { lat: 35.6100, lng: -85.2000, zoom: 11 },
+      insteadOfNote: "Replaces one crowded loop with four continuous paved Cumberland Plateau escarpment walls from US-27 all the way to US-70S.",
+      center: { lat: 35.6100, lng: -85.2000, zoom: 10 },
       mapPath: [
         [35.4940, -85.0120],
         [35.5280, -85.0680],
@@ -223,21 +223,25 @@ window.EAST_TN_DATA = {
         [35.6060, -85.1890],
         [35.6480, -85.2750],
         [35.6960, -85.3620],
-        [35.7470, -85.4650]
+        [35.7470, -85.4650],
+        [35.7290, -85.5120],
+        [35.7300, -85.5880],
+        [35.7154, -85.7039]
       ],
-      elevProfile: [720, 1240, 1890, 1120, 880, 1520, 1999, 1640, 1080, 1480, 1840],
-      curvatureZones: [0.38, 0.82, 0.94, 0.88, 0.42, 0.86, 0.95, 0.78, 0.92, 0.94, 0.65],
+      elevProfile: [686, 1890, 870, 1999, 1780, 1060, 1810, 1340, 980, 950, 940],
+      curvatureZones: [0.42, 0.94, 0.45, 0.95, 0.72, 0.94, 0.86, 0.95, 0.78, 0.48, 0.30],
       originQuery: "Dayton, TN",
-      destinationQuery: "Spencer, TN",
+      destinationQuery: "US-70S & TN-30, McMinnville, TN",
       waypointsQuery: "Pikeville, TN",
-      terrainInsight: "Look west of Dayton in Google Maps Terrain mode: TN-30 slices perpendicular across the entire Cumberland grain—climbing 1,200+ ft up Walden's Ridge, dropping into the flat green floor of Sequatchie Valley, scaling the plateau rim to Mount Crest, and diving 900 ft through Dry Fork Gulf.",
-      description: "Paved all the way between US-27, US-127, and TN-111, TN-30 is one of East Tennessee's best-kept long-distance switchback corridors. Three distinct escarpment climbs and descents deliver steep, technical hairpins separated by calm Sequatchie Valley pastureland.",
+      terrainInsight: "Look west of Dayton in Google Maps Terrain mode: TN-30 slices straight across the entire Cumberland Plateau grain — climbing 1,200 ft up Walden's Ridge, dropping into Sequatchie Valley at Pikeville, scaling Mount Crest, diving 900 ft through Dry Fork Gulf up into Spencer, and plunging another 900 ft down Spencer Mountain's western switchbacks across Rocky River to US-70S.",
+      description: "Running 57.6 uninterrupted paved miles from US-27 in Dayton to TN-30's official western terminus at US-70S just east of McMinnville, this corridor links four distinct escarpment switchback walls across Walden's Ridge, Sequatchie Valley, Dry Fork Gulf, and Spencer Mountain — stopping right where the road flattens onto the Highland Rim without dragging you into town stoplights.",
       pitStops: [
         "Rhea County Courthouse Museum (Dayton)",
         "Sequatchie Valley diners & fuel (Pikeville)",
-        "Fall Creek Falls State Park (paved detour via TN-284)"
+        "Fall Creek Falls State Park (paved detour via TN-284) & Mel's Old Times Cafe (Spencer)",
+        "US-70S / TN-127 western terminus (4 mi east of McMinnville & near Rock Island State Park)"
       ],
-      surfaceWarning: "100% paved state highway with steep sustained grades both ways—use engine braking and watch for slow logging trucks on plateau climbs.",
+      surfaceWarning: "100% paved state highway with four sustained 900–1,200 ft escarpment grades both ways — use engine braking, watch for slow logging trucks, and note the Eastern/Central time-zone transition on the plateau.",
       bestSeason: "April – November"
     },
     {
@@ -2137,7 +2141,7 @@ window.EAST_TN_DATA = {
       key: "triangle",
       label: "Done Devil's Triangle?",
       benchmarkName: "Devil's Triangle (TN-116 / 62 / 330)",
-      pitch: "Already ticked off Brushy Mountain and TN-116's steep coal-ridge bends? Trade the fame for TN-30's triple plateau climb, Monteagle/Pelham/Beersheba Springs (US-41 / TN-50 / TN-56), Upper Cumberland's TN-52 / TN-85, TN-285 Cane Creek & Spencer Rim, Soddy-Daisy's Mountain Rd & Montlake Rd loop, Henson Gap & Hotwater Rd, Knoxville's Big Ridge / Copper Ridge backdoor, twin Clinch crossings, or Chattanooga's sandstone escarpment.",
+      pitch: "Already ticked off Brushy Mountain and TN-116's steep coal-ridge bends? Trade the fame for TN-30's four-escarpment trans-plateau run, Monteagle/Pelham/Beersheba Springs (US-41 / TN-50 / TN-56), Upper Cumberland's TN-52 / TN-85, TN-285 Cane Creek & Spencer Rim, Soddy-Daisy's Mountain Rd & Montlake Rd loop, Henson Gap & Hotwater Rd, Knoxville's Big Ridge / Copper Ridge backdoor, twin Clinch crossings, or Chattanooga's sandstone escarpment.",
       roadIds: ["tn-30-walden", "us-41-tn-50-56-monteagle", "tn-52-85-wilder", "tn-285-spencer-falls", "local-soddy-montlake", "local-henson-hotwater", "tn-61-131-big-ridge", "tn-66-31-clinch", "us-25w-jellico", "local-mullins-cove", "local-w-road"]
     },
     {
@@ -2197,11 +2201,11 @@ window.EAST_TN_DATA = {
     {
       id: "loop-cumberland-gorge",
       title: "Cumberland Escarpment & Gorge Run",
-      subtitle: "Triple plateau climb on TN-30, sandstone W-switchbacks & river-gorge loop",
+      subtitle: "Four-escarpment trans-plateau TN-30, sandstone W-switchbacks & river-gorge loop",
       basecamp: "Chattanooga / Dayton",
       diningNote: "Fuel up in Dayton near the Rhea County Courthouse; grab mid-loop lunch at SueBob's Diner in Powell's Crossroads.",
-      distanceMiles: 95,
-      driveHours: "3 hrs",
+      distanceMiles: 110,
+      driveHours: "3.5 hrs",
       roadIds: ["tn-30-walden", "local-mullins-cove", "local-w-road"]
     },
     {
