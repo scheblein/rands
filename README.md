@@ -22,6 +22,7 @@ Configured for **Cloudflare Workers Static Assets** via `wrangler.jsonc` (servin
   - **7 Regional High Passes:** `Richland Balsam` (6,053 ft, NC), `Beech Gap (Pisgah / NC-215)` (5,340 ft, NC), `Wagon Road Gap` (4,535 ft, NC), `Elk Garden Gap` (4,434 ft, VA-600), `Soco Gap` (4,337 ft, NC), `Black Mountain Pass` (3,644 ft, KY-160 / VA-160), `Hogpen Gap` (3,461 ft, GA)
 - **Google Maps Terrain Mode Integration** — Every route button highlights the driving corridor and overrides sticky Satellite defaults using `?basemap=terrain` + `/data=!4m2!4m1!3e0!5m1!1e4`. Regional scouting sectors use official Maps URLs `api=1` (`basemap=terrain`), and turn-by-turn/multi-stop links use `api=1` Directions URLs.
 - **Elevation & Curvature Charts** — High-DPI `<canvas>` profile plots color-coded for tight technical vs. sweeping segments.
+- **Driver's Score (0–100) Default Ranking** — Direction-symmetric composite score computed live across all 33 routes (`Twist & Curvature Density 45% · Solitude / Low Traffic 25% · Two-Way Vertical 20% · Flow / Run Length 10%`), displayed with global rank (`#1`–`#33`) on every directory card and a 4-factor breakdown inside the Route Inspector.
 - **Terrain Mode Scouting Clinic & 10 Curated Day Loops** — Nine regional scouting sectors across 5 states plus ready-made day loops loaded into the `localStorage`-backed **Trip Loop Builder** with clipboard copy and print-friendly roadbook styling.
 
 ## Repository Structure
@@ -30,7 +31,7 @@ Configured for **Cloudflare Workers Static Assets** via `wrangler.jsonc` (servin
 - `public/index.html` — Semantic page layout, High-Elevation Gaps section with filter bar & guardrail callout, and inline SVG favicon
 - `public/styles.css` — Responsive design system and `@media print` roadbook styles
 - `public/data.js` — 5-state route metadata (33 routes), 10 benchmarks, 14 high-elevation gaps, 10 loops, and 9 scouting sectors
-- `public/app.js` — Interactive SVG atlas, canvas telemetry charts, filtering/sorting, and Trip Builder logic
+- `public/app.js` — Interactive SVG atlas, Driver's Score engine, canvas telemetry charts, filtering/sorting, and Trip Builder logic
 - `public/assets/hero-ridge.png` — Editorial Appalachian ridge road hero artwork
 
 ## Deploy to Cloudflare Workers

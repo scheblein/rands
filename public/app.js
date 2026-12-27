@@ -34,9 +34,46 @@
     filterClass: "all",
     filterRegion: "all",
     filterVibe: "all",
-    sortBy: "elevGain",
+    sortBy: "driverScore",
     tripIds: loadTripIds()
   };
+
+  // ---------- Direction-Symmetric Driver's Score (0–100) ----------
+  function computeDriverScore(r) {
+    const ep = r.elevProfile || [];
+    let totalVert = 0;
+    for (let i = 1; i < ep.length; i++) {
+      totalVert += Math.abs(ep[i] - ep[i - 1]);
+    }
+    totalVert = Math.max(totalVert, r.elevGainFt || 0);
+    const cz = r.curvatureZones || [];
+    const avgCurve = cz.length ? cz.reduce((a, b) => a + b, 0) / cz.length : 0.65;
+    const curveNorm = Math.max(0, Math.min(1, (avgCurve - 0.45) / 0.35));
+
+    const twist = Math.round(((r.curveRating / 5) * 30 + curveNorm * 15) * 10) / 10; // /45
+    const quiet = ({ 1: 25, 2: 21, 3: 15, 4: 10 }[r.crowdScore] || 12);              // /25
+    const vert = Math.round(Math.min(1, totalVert / 5500) * 20 * 10) / 10;           // /20
+    const flow = Math.round(Math.min(1, Math.log10(Math.max(2.5, r.distanceMiles)) / Math.log10(45)) * 10 * 10) / 10; // /10
+    const score = Math.min(99, Math.round(twist + quiet + vert + flow));
+    return { score, twist, quiet, vert, flow, totalVert };
+  }
+
+  function initDriverScores() {
+    DATA.roads.forEach((r) => {
+      r._score = computeDriverScore(r);
+    });
+    const ranked = [...DATA.roads].sort(
+      (a, b) =>
+        b._score.score - a._score.score ||
+        b.curveRating - a.curveRating ||
+        b._score.totalVert - a._score.totalVert ||
+        b.distanceMiles - a.distanceMiles
+    );
+    ranked.forEach((r, idx) => {
+      r._rank = idx + 1;
+    });
+  }
+  initDriverScores();
 
   // ---------- Safe Persistence ----------
   function loadTripIds() {
@@ -717,6 +754,25 @@
       <p class="inspector-endpoints">${escapeHtml(road.endpoints)}</p>
       <div class="surface-pill">✓ ${escapeHtml(road.surface || "100% Paved")} · ${escapeHtml(road.routeType || "Continuous Through-Road")}</div>
 
+      <div class="driver-score-box">
+        <div class="driver-score-head">
+          <span class="driver-score-title">
+            Driver's Score
+            <span class="score-rank-pill">Rank #${road._rank} of ${DATA.roads.length}</span>
+          </span>
+          <strong class="driver-score-value">${road._score.score}<small>/100</small></strong>
+        </div>
+        <div class="driver-score-bar" role="progressbar" aria-valuenow="${road._score.score}" aria-valuemin="0" aria-valuemax="100" aria-label="Driver's Score ${road._score.score} out of 100">
+          <div class="driver-score-fill" style="width: ${road._score.score}%"></div>
+        </div>
+        <div class="driver-score-breakdown">
+          <span>Twist ${Math.round(road._score.twist)}/45</span>
+          <span>Solitude ${road._score.quiet}/25</span>
+          <span>Vertical ${Math.round(road._score.vert)}/20</span>
+          <span>Flow ${Math.round(road._score.flow)}/10</span>
+        </div>
+      </div>
+
       <div class="stats-strip">
         <div class="stat-cell"><span>Distance / Time</span><strong>${road.distanceMiles} mi · ${road.driveMinutes}m</strong></div>
         <div class="stat-cell"><span>Elevation Gain</span><strong>+${road.elevGainFt.toLocaleString()} ft</strong></div>
@@ -909,10 +965,11 @@
     });
 
     list.sort((a, b) => {
+      if (state.sortBy === "elevGain") return b.elevGainFt - a.elevGainFt;
       if (state.sortBy === "curveRating") return b.curveRating - a.curveRating || b.elevGainFt - a.elevGainFt;
       if (state.sortBy === "distance") return b.distanceMiles - a.distanceMiles;
       if (state.sortBy === "quietest") return a.crowdScore - b.crowdScore || b.curveRating - a.curveRating;
-      return b.elevGainFt - a.elevGainFt;
+      return b._score.score - a._score.score || b.curveRating - a.curveRating || b._score.totalVert - a._score.totalVert || b.distanceMiles - a.distanceMiles;
     });
     return list;
   }
@@ -943,7 +1000,10 @@
                 <span class="${shieldClass(r.roadClass)}">${escapeHtml(r.code)}</span>
                 <span class="state-pill">${escapeHtml(r.state)}</span>
               </div>
-              <span class="crowd-tag ${modCrowd}">${escapeHtml(r.crowdLevel)}</span>
+              <div class="card-top-right">
+                <span class="score-pill" title="Driver's Score (Rank #${r._rank} of ${DATA.roads.length}): Twist 45% · Solitude 25% · Vertical 20% · Flow 10%">#${r._rank} · ${r._score.score}</span>
+                <span class="crowd-tag ${modCrowd}">${escapeHtml(r.crowdLevel)}</span>
+              </div>
             </div>
             <h3 class="route-card-title">${escapeHtml(r.name)}</h3>
             <p class="route-card-region">${escapeHtml(r.regionLabel)} · ${escapeHtml(r.counties)}</p>
@@ -1406,12 +1466,12 @@
       state.filterClass = "all";
       state.filterRegion = "all";
       state.filterVibe = "all";
-      state.sortBy = "elevGain";
+      state.sortBy = "driverScore";
       document.getElementById("search-input").value = "";
       document.getElementById("filter-class").value = "all";
       document.getElementById("filter-region").value = "all";
       document.getElementById("filter-vibe").value = "all";
-      document.getElementById("sort-select").value = "elevGain";
+      document.getElementById("sort-select").value = "driverScore";
       renderDirectory();
     });
 

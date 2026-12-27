@@ -1202,6 +1202,109 @@ code {
   color: #8C400D;
 }
 
+.card-top-right {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 0.22rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(193, 98, 31, 0.12);
+  color: #8C400D;
+  border: 1px solid rgba(193, 98, 31, 0.28);
+  white-space: nowrap;
+}
+
+.driver-score-box {
+  padding: 0.7rem 0.85rem;
+  margin: 0 0 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.driver-score-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.driver-score-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-subtle);
+}
+
+.score-rank-pill {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+  letter-spacing: 0;
+  padding: 0.12rem 0.42rem;
+  border-radius: 4px;
+  background: rgba(32, 69, 56, 0.1);
+  color: var(--spruce);
+}
+
+.driver-score-value {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--spruce);
+}
+
+.driver-score-value small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-subtle);
+}
+
+.driver-score-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(26, 39, 34, 0.1);
+  overflow: hidden;
+  margin-bottom: 0.45rem;
+}
+
+.driver-score-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--spruce), var(--ochre));
+}
+
+.driver-score-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-subtle);
+}
+
 .route-card-title {
   margin: 0 0 0.25rem;
   font-family: var(--font-serif);
